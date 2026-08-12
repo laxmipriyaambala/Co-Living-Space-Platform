@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="CoLive Admin Users - Manage platform users."
+    >
+
+    <title>Manage Users | CoLive</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <!-- Admin Users CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/admin-users.css"
+    >
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a
+            href="../index.html"
+            class="logo"
+        >
+            <i class="fa-solid fa-house"></i>
+            CoLive
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="admin.html">
+                Dashboard
+            </a>
+
+            <a href="admin-properties.html">
+                Properties
+            </a>
+
+            <a
+                href="admin-users.html"
+                class="active"
+            >
+                Users
+            </a>
+
+        </nav>
+
+
+        <a
+            href="../index.html"
+            class="logout-btn"
+        >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     PAGE BANNER
+===================================================== -->
+
+<section class="admin-users-banner">
+
+    <div class="admin-users-banner-content">
+
+        <span class="admin-users-banner-label">
+            ADMIN PANEL
+        </span>
+
+        <h1>
+            Manage Users
+        </h1>
+
+        <p>
+            View, search and manage CoLive platform users.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="admin-users-section">
+
+    <div class="admin-users-container">
+
+
+        <!-- =================================================
+             PAGE HEADER
+        ================================================= -->
+
+        <div class="admin-users-page-header">
+
+            <div>
+
+                <h2>
+                    User Management
+                </h2>
+
+                <p>
+                    Manage students, professionals, owners
+                    and administrators.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="admin-users-refresh-btn"
+                id="adminUsersRefreshBtn"
+            >
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             STATISTICS
+        ================================================= -->
+
+        <div class="admin-users-statistics">
+
+
+            <div class="admin-users-stat-card">
+
+                <div class="admin-users-stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        Total Users
+                    </span>
+
+                    <strong id="adminUsersTotal">
+                        6
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-users-stat-card">
+
+                <div class="admin-users-stat-icon">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        Active Users
+                    </span>
+
+                    <strong id="adminUsersActive">
+                        5
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-users-stat-card">
+
+                <div class="admin-users-stat-icon">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        Owners
+                    </span>
+
+                    <strong id="adminUsersOwners">
+                        2
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-users-stat-card">
+
+                <div class="admin-users-stat-icon">
+                    <i class="fa-solid fa-user-clock"></i>
+                </div>
+
+                <div>
+
+                    <span>
+                        Inactive Users
+                    </span>
+
+                    <strong id="adminUsersInactive">
+                        1
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FILTER BAR
+        ================================================= -->
+
+        <div class="admin-users-filter-bar">
+
+
+            <div class="admin-users-search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="adminUsersSearch"
+                    placeholder="Search users by name or email..."
+                >
+
+            </div>
+
+
+            <select id="adminUsersRoleFilter">
+
+                <option value="all">
+                    All Roles
+                </option>
+
+                <option value="student">
+                    Student
+                </option>
+
+                <option value="professional">
+                    Professional
+                </option>
+
+                <option value="owner">
+                    Owner
+                </option>
+
+                <option value="admin">
+                    Admin
+                </option>
+
+            </select>
+
+
+            <select id="adminUsersStatusFilter">
+
+                <option value="all">
+                    All Status
+                </option>
+
+                <option value="active">
+                    Active
+                </option>
+
+                <option value="inactive">
+                    Inactive
+                </option>
+
+            </select>
+
+
+            <button
+                type="button"
+                class="admin-users-clear-btn"
+                id="adminUsersClearFilters"
+            >
+                Clear
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             USER TABLE
+        ================================================= -->
+
+        <div class="admin-users-table-wrapper">
+
+            <table class="admin-users-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            User
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Role
+                        </th>
+
+                        <th>
+                            Location
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Joined
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="adminUsersTableBody">
+
+
+                    <!-- USER 1 -->
+
+                    <tr
+                        class="admin-user-row"
+                        data-role="student"
+                        data-status="active"
+                    >
+
+                        <td>
+
+                            <div class="admin-user-profile">
+
+                                <div class="admin-user-avatar">
+                                    AP
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Ananya Priya
+                                    </strong>
+
+                                    <small>
+                                        Student
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            ananya@example.com
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-role student">
+                                Student
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Visakhapatnam
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-status active">
+                                Active
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Jan 12, 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="admin-user-actions">
+
+                                <button
+                                    type="button"
+                                    class="admin-user-view-btn"
+                                    data-user="Ananya Priya"
+                                    title="View"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="admin-user-toggle-btn"
+                                    data-user="Ananya Priya"
+                                    title="Deactivate"
+                                >
+                                    <i class="fa-solid fa-user-slash"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- USER 2 -->
+
+                    <tr
+                        class="admin-user-row"
+                        data-role="owner"
+                        data-status="active"
+                    >
+
+                        <td>
+
+                            <div class="admin-user-profile">
+
+                                <div class="admin-user-avatar">
+                                    RK
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Rahul Kumar
+                                    </strong>
+
+                                    <small>
+                                        Property Owner
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            rahul@example.com
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-role owner">
+                                Owner
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Hyderabad
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-status active">
+                                Active
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Feb 05, 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="admin-user-actions">
+
+                                <button
+                                    type="button"
+                                    class="admin-user-view-btn"
+                                    data-user="Rahul Kumar"
+                                    title="View"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="admin-user-toggle-btn"
+                                    data-user="Rahul Kumar"
+                                    title="Deactivate"
+                                >
+                                    <i class="fa-solid fa-user-slash"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- USER 3 -->
+
+                    <tr
+                        class="admin-user-row"
+                        data-role="professional"
+                        data-status="active"
+                    >
+
+                        <td>
+
+                            <div class="admin-user-profile">
+
+                                <div class="admin-user-avatar">
+                                    SM
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Sneha Mehta
+                                    </strong>
+
+                                    <small>
+                                        Working Professional
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            sneha@example.com
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-role professional">
+                                Professional
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Bangalore
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-status active">
+                                Active
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Mar 18, 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="admin-user-actions">
+
+                                <button
+                                    type="button"
+                                    class="admin-user-view-btn"
+                                    data-user="Sneha Mehta"
+                                    title="View"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="admin-user-toggle-btn"
+                                    data-user="Sneha Mehta"
+                                    title="Deactivate"
+                                >
+                                    <i class="fa-solid fa-user-slash"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- USER 4 -->
+
+                    <tr
+                        class="admin-user-row"
+                        data-role="owner"
+                        data-status="active"
+                    >
+
+                        <td>
+
+                            <div class="admin-user-profile">
+
+                                <div class="admin-user-avatar">
+                                    VK
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Vikram Kumar
+                                    </strong>
+
+                                    <small>
+                                        Property Owner
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            vikram@example.com
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-role owner">
+                                Owner
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Chennai
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-status active">
+                                Active
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Apr 02, 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="admin-user-actions">
+
+                                <button
+                                    type="button"
+                                    class="admin-user-view-btn"
+                                    data-user="Vikram Kumar"
+                                    title="View"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="admin-user-toggle-btn"
+                                    data-user="Vikram Kumar"
+                                    title="Deactivate"
+                                >
+                                    <i class="fa-solid fa-user-slash"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- USER 5 -->
+
+                    <tr
+                        class="admin-user-row"
+                        data-role="student"
+                        data-status="active"
+                    >
+
+                        <td>
+
+                            <div class="admin-user-profile">
+
+                                <div class="admin-user-avatar">
+                                    PS
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Priya Sharma
+                                    </strong>
+
+                                    <small>
+                                        Student
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            priya@example.com
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-role student">
+                                Student
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Hyderabad
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-status active">
+                                Active
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            May 11, 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="admin-user-actions">
+
+                                <button
+                                    type="button"
+                                    class="admin-user-view-btn"
+                                    data-user="Priya Sharma"
+                                    title="View"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="admin-user-toggle-btn"
+                                    data-user="Priya Sharma"
+                                    title="Deactivate"
+                                >
+                                    <i class="fa-solid fa-user-slash"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- USER 6 -->
+
+                    <tr
+                        class="admin-user-row"
+                        data-role="professional"
+                        data-status="inactive"
+                    >
+
+                        <td>
+
+                            <div class="admin-user-profile">
+
+                                <div class="admin-user-avatar">
+                                    AR
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        Arjun Reddy
+                                    </strong>
+
+                                    <small>
+                                        Working Professional
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            arjun@example.com
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-role professional">
+                                Professional
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Visakhapatnam
+                        </td>
+
+
+                        <td>
+
+                            <span class="admin-user-status inactive">
+                                Inactive
+                            </span>
+
+                        </td>
+
+
+                        <td>
+                            Jun 20, 2026
+                        </td>
+
+
+                        <td>
+
+                            <div class="admin-user-actions">
+
+                                <button
+                                    type="button"
+                                    class="admin-user-view-btn"
+                                    data-user="Arjun Reddy"
+                                    title="View"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="admin-user-toggle-btn"
+                                    data-user="Arjun Reddy"
+                                    title="Activate"
+                                >
+                                    <i class="fa-solid fa-user-check"></i>
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =================================================
+             NO RESULTS
+        ================================================= -->
+
+        <div
+            class="admin-users-no-results"
+            id="adminUsersNoResults"
+        >
+
+            <i class="fa-solid fa-user-slash"></i>
+
+            <h3>
+                No Users Found
+            </h3>
+
+            <p>
+                Try changing your search or filter options.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     USER DETAILS MODAL
+===================================================== -->
+
+<div
+    class="admin-user-modal"
+    id="adminUserModal"
+>
+
+    <div class="admin-user-modal-content">
+
+        <div class="admin-user-modal-header">
+
+            <div>
+
+                <span class="admin-user-modal-label">
+                    USER DETAILS
+                </span>
+
+                <h2 id="adminUserModalTitle">
+                    User Profile
+                </h2>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="admin-user-modal-close"
+                id="adminUserModalClose"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div
+            id="adminUserModalDetails"
+            class="admin-user-modal-details"
+        >
+        </div>
+
+
+        <div class="admin-user-modal-actions">
+
+            <button
+                type="button"
+                class="admin-user-modal-cancel"
+                id="adminUserModalCancel"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div>
+
+            <h3>
+                <i class="fa-solid fa-house"></i>
+                CoLive
+            </h3>
+
+            <p>
+                Find shared living spaces and compatible
+                roommates with ease.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h4>
+                Quick Links
+            </h4>
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="properties.html">
+                Properties
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 CoLive. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- Admin Users JavaScript -->
+<script src="../js/admin-users.js"></script>
+
+</body>
+
+</html>

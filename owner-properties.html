@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CoLive Owner Properties - Manage your shared living properties."
+    >
+
+    <title>My Properties | CoLive</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <!-- Owner Properties CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/owner-properties.css"
+    >
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-house"></i>
+                CoLive
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="owner.html">
+                    Dashboard
+                </a>
+
+                <a href="owner-properties.html" class="active">
+                    My Properties
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+            </nav>
+
+            <a href="../index.html" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         PAGE BANNER
+    ========================================== -->
+
+    <section class="owner-properties-banner">
+
+        <div class="banner-content">
+
+            <span class="banner-label">
+                OWNER PANEL
+            </span>
+
+            <h1>
+                My Properties
+            </h1>
+
+            <p>
+                View and manage your shared living properties
+                from one place.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="owner-properties-section">
+
+        <div class="owner-properties-container">
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+                    <h2>Your Properties</h2>
+
+                    <p>
+                        Manage your listed rooms and apartments.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="add-property-btn"
+                    id="addPropertyBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Property
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 FILTER BAR
+            ========================================== -->
+
+            <div class="property-filter-bar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="propertySearch"
+                        placeholder="Search properties..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+
+                <select id="locationFilter">
+
+                    <option value="all">
+                        All Locations
+                    </option>
+
+                    <option value="Visakhapatnam">
+                        Visakhapatnam
+                    </option>
+
+                    <option value="Hyderabad">
+                        Hyderabad
+                    </option>
+
+                    <option value="Bangalore">
+                        Bangalore
+                    </option>
+
+                    <option value="Chennai">
+                        Chennai
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    id="clearFilters"
+                    class="clear-filter-btn"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 STATISTICS
+            ========================================== -->
+
+            <div class="property-statistics">
+
+                <div class="property-stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Properties</span>
+                        <strong id="totalProperties">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="property-stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Active</span>
+                        <strong id="activeProperties">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="property-stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-pause"></i>
+                    </div>
+
+                    <div>
+                        <span>Inactive</span>
+                        <strong id="inactiveProperties">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 PROPERTY GRID
+            ========================================== -->
+
+            <div
+                class="owner-property-grid"
+                id="ownerPropertyList"
+            >
+
+                <!-- PROPERTY 1 -->
+
+                <article
+                    class="owner-property-card"
+                    data-status="active"
+                    data-location="Visakhapatnam"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+                            alt="Sunrise Shared Apartment"
+                        >
+
+                        <span class="property-status active">
+                            Active
+                        </span>
+
+                    </div>
+
+
+                    <div class="owner-property-info">
+
+                        <h3>
+                            Sunrise Shared Apartment
+                        </h3>
+
+                        <p class="property-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Visakhapatnam
+
+                        </p>
+
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                3 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                6 Capacity
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-price">
+                            ₹8,500
+                            <small>/month</small>
+                        </div>
+
+
+                        <div class="property-footer">
+
+                            <span class="occupancy">
+                                <i class="fa-solid fa-user-check"></i>
+                                4 / 6 Occupied
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Sunrise Shared Apartment"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="edit-btn"
+                                data-property="Sunrise Shared Apartment"
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </button>
+
+                            <button
+                                type="button"
+                                class="manage-btn"
+                                data-property="Sunrise Shared Apartment"
+                            >
+                                Manage
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 2 -->
+
+                <article
+                    class="owner-property-card"
+                    data-status="active"
+                    data-location="Hyderabad"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
+                            alt="Urban CoLiving Space"
+                        >
+
+                        <span class="property-status active">
+                            Active
+                        </span>
+
+                    </div>
+
+
+                    <div class="owner-property-info">
+
+                        <h3>
+                            Urban CoLiving Space
+                        </h3>
+
+                        <p class="property-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Hyderabad
+
+                        </p>
+
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                4 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                8 Capacity
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-price">
+                            ₹10,000
+                            <small>/month</small>
+                        </div>
+
+
+                        <div class="property-footer">
+
+                            <span class="occupancy">
+                                <i class="fa-solid fa-user-check"></i>
+                                5 / 8 Occupied
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Urban CoLiving Space"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="edit-btn"
+                                data-property="Urban CoLiving Space"
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </button>
+
+                            <button
+                                type="button"
+                                class="manage-btn"
+                                data-property="Urban CoLiving Space"
+                            >
+                                Manage
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 3 -->
+
+                <article
+                    class="owner-property-card"
+                    data-status="active"
+                    data-location="Bangalore"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80"
+                            alt="Green View Rooms"
+                        >
+
+                        <span class="property-status active">
+                            Active
+                        </span>
+
+                    </div>
+
+
+                    <div class="owner-property-info">
+
+                        <h3>
+                            Green View Rooms
+                        </h3>
+
+                        <p class="property-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Bangalore
+
+                        </p>
+
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                2 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                4 Capacity
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-price">
+                            ₹7,500
+                            <small>/month</small>
+                        </div>
+
+
+                        <div class="property-footer">
+
+                            <span class="occupancy">
+                                <i class="fa-solid fa-user-check"></i>
+                                2 / 4 Occupied
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Green View Rooms"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="edit-btn"
+                                data-property="Green View Rooms"
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </button>
+
+                            <button
+                                type="button"
+                                class="manage-btn"
+                                data-property="Green View Rooms"
+                            >
+                                Manage
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 4 -->
+
+                <article
+                    class="owner-property-card"
+                    data-status="inactive"
+                    data-location="Chennai"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                            alt="City Nest Rooms"
+                        >
+
+                        <span class="property-status inactive">
+                            Inactive
+                        </span>
+
+                    </div>
+
+
+                    <div class="owner-property-info">
+
+                        <h3>
+                            City Nest Rooms
+                        </h3>
+
+                        <p class="property-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Chennai
+
+                        </p>
+
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                3 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                6 Capacity
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-price">
+                            ₹9,000
+                            <small>/month</small>
+                        </div>
+
+
+                        <div class="property-footer">
+
+                            <span class="occupancy">
+                                <i class="fa-solid fa-user-check"></i>
+                                0 / 6 Occupied
+                            </span>
+
+                        </div>
+
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="City Nest Rooms"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="edit-btn"
+                                data-property="City Nest Rooms"
+                            >
+                                <i class="fa-solid fa-pen"></i>
+                                Edit
+                            </button>
+
+                            <button
+                                type="button"
+                                class="manage-btn"
+                                data-property="City Nest Rooms"
+                            >
+                                Manage
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- NO RESULTS -->
+
+            <div
+                class="no-results"
+                id="noResults"
+            >
+
+                <i class="fa-solid fa-house-circle-exclamation"></i>
+
+                <h3>
+                    No Properties Found
+                </h3>
+
+                <p>
+                    Try changing your search or filter options.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================
+         ADD PROPERTY MODAL
+    ========================================== -->
+
+    <div
+        class="property-modal"
+        id="propertyModal"
+    >
+
+        <div class="property-modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2>
+                        Add New Property
+                    </h2>
+
+                    <p>
+                        Add your shared living property details.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="closePropertyModal"
+                    class="modal-close"
+                    aria-label="Close modal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <form id="propertyForm">
+
+                <div class="form-group">
+
+                    <label for="propertyName">
+                        Property Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="propertyName"
+                        placeholder="Enter property name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="propertyLocation">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="propertyLocation"
+                        placeholder="Enter location"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="propertyRoomType">
+                            Room Type
+                        </label>
+
+                        <select
+                            id="propertyRoomType"
+                            required
+                        >
+
+                            <option value="">
+                                Select room type
+                            </option>
+
+                            <option value="Single">
+                                Single
+                            </option>
+
+                            <option value="Shared">
+                                Shared
+                            </option>
+
+                            <option value="Private">
+                                Private
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="propertyRent">
+                            Monthly Rent
+                        </label>
+
+                        <input
+                            type="number"
+                            id="propertyRent"
+                            placeholder="₹ Rent"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="propertyRooms">
+                            Number of Rooms
+                        </label>
+
+                        <input
+                            type="number"
+                            id="propertyRooms"
+                            placeholder="Rooms"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="propertyCapacity">
+                            Capacity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="propertyCapacity"
+                            placeholder="Capacity"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Amenities
+                    </label>
+
+                    <div class="amenity-checkboxes">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                value="Wi-Fi"
+                            >
+                            Wi-Fi
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                value="Parking"
+                            >
+                            Parking
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                value="AC"
+                            >
+                            AC
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                value="Laundry"
+                            >
+                            Laundry
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelPropertyBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-property-btn"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Add Property
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>
+                    <i class="fa-solid fa-house"></i>
+                    CoLive
+                </h3>
+
+                <p>
+                    Find shared living spaces and compatible
+                    roommates with ease.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a href="properties.html">
+                    Properties
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 CoLive. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Owner Properties JavaScript -->
+    <script src="../js/owner-properties.js"></script>
+
+</body>
+
+</html>

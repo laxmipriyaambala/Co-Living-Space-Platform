@@ -1,0 +1,1188 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | CoLive</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <!-- Owner Dashboard CSS -->
+    <link rel="stylesheet"
+          href="css/owner-dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+====================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="index.html"
+           class="logo">
+
+            <i class="fa-solid fa-house"></i>
+
+            CoLive
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="properties.html">
+                Properties
+            </a>
+
+            <a href="roommate.html">
+                Roommates
+            </a>
+
+            <a href="owner-dashboard.html"
+               class="active">
+
+                Owner Dashboard
+
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a href="profile.html"
+               class="login-link">
+
+                <i class="fa-solid fa-user"></i>
+
+                Profile
+
+            </a>
+
+            <a href="index.html"
+               class="nav-register-btn">
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     DASHBOARD HEADER
+====================================================== -->
+
+<section class="dashboard-header">
+
+    <div>
+
+        <span class="dashboard-label">
+            OWNER PANEL
+        </span>
+
+        <h1>
+            Welcome Back, Property Owner
+        </h1>
+
+        <p>
+            Manage your properties, tenants and booking
+            requests from one place.
+        </p>
+
+    </div>
+
+
+    <button
+        class="add-property-btn"
+        id="addPropertyBtn"
+        type="button">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Property
+
+    </button>
+
+</section>
+
+
+
+<!-- =====================================================
+     DASHBOARD STATISTICS
+====================================================== -->
+
+<section class="dashboard-section">
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+
+                <i class="fa-solid fa-building"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Total Properties
+                </span>
+
+                <h2 id="totalProperties">
+                    3
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+
+                <i class="fa-solid fa-users"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Current Tenants
+                </span>
+
+                <h2>
+                    12
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+
+                <i class="fa-solid fa-clock"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Pending Requests
+                </span>
+
+                <h2 id="pendingRequests">
+                    4
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <div>
+
+                <span>
+                    Occupancy Rate
+                </span>
+
+                <h2>
+                    82%
+                </h2>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MY PROPERTIES
+====================================================== -->
+
+<section class="dashboard-section">
+
+    <div class="section-title-row">
+
+        <div>
+
+            <span class="section-label">
+                PROPERTY MANAGEMENT
+            </span>
+
+            <h2>
+                My Properties
+            </h2>
+
+        </div>
+
+
+        <button
+            id="viewAllProperties"
+            class="text-btn"
+            type="button">
+
+            View All
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <div
+        class="owner-property-grid"
+        id="ownerPropertyList">
+
+
+        <!-- Property 1 -->
+
+        <div class="owner-property-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=700&q=80"
+                alt="Modern shared apartment">
+
+
+            <div class="owner-property-info">
+
+                <span class="property-status active">
+                    Active
+                </span>
+
+                <h3>
+                    Green Valley CoLiving
+                </h3>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Visakhapatnam
+
+                </p>
+
+
+                <div class="property-mini-info">
+
+                    <span>
+
+                        <i class="fa-solid fa-bed"></i>
+
+                        8 Rooms
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-users"></i>
+
+                        16 Tenants
+
+                    </span>
+
+                </div>
+
+
+                <div class="property-actions">
+
+                    <button
+                        class="edit-property-btn"
+                        data-property="Green Valley CoLiving"
+                        type="button">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit
+
+                    </button>
+
+
+                    <button
+                        class="manage-property-btn"
+                        data-property="Green Valley CoLiving"
+                        type="button">
+
+                        Manage
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Property 2 -->
+
+        <div class="owner-property-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=700&q=80"
+                alt="Shared apartment interior">
+
+
+            <div class="owner-property-info">
+
+                <span class="property-status active">
+                    Active
+                </span>
+
+                <h3>
+                    City View Residence
+                </h3>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Hyderabad
+
+                </p>
+
+
+                <div class="property-mini-info">
+
+                    <span>
+
+                        <i class="fa-solid fa-bed"></i>
+
+                        6 Rooms
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-users"></i>
+
+                        11 Tenants
+
+                    </span>
+
+                </div>
+
+
+                <div class="property-actions">
+
+                    <button
+                        class="edit-property-btn"
+                        data-property="City View Residence"
+                        type="button">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit
+
+                    </button>
+
+
+                    <button
+                        class="manage-property-btn"
+                        data-property="City View Residence"
+                        type="button">
+
+                        Manage
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Property 3 -->
+
+        <div class="owner-property-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80"
+                alt="Comfortable apartment">
+
+
+            <div class="owner-property-info">
+
+                <span class="property-status active">
+                    Active
+                </span>
+
+                <h3>
+                    Sunrise Shared Living
+                </h3>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Bengaluru
+
+                </p>
+
+
+                <div class="property-mini-info">
+
+                    <span>
+
+                        <i class="fa-solid fa-bed"></i>
+
+                        10 Rooms
+
+                    </span>
+
+                    <span>
+
+                        <i class="fa-solid fa-users"></i>
+
+                        19 Tenants
+
+                    </span>
+
+                </div>
+
+
+                <div class="property-actions">
+
+                    <button
+                        class="edit-property-btn"
+                        data-property="Sunrise Shared Living"
+                        type="button">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit
+
+                    </button>
+
+
+                    <button
+                        class="manage-property-btn"
+                        data-property="Sunrise Shared Living"
+                        type="button">
+
+                        Manage
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BOOKING REQUESTS
+====================================================== -->
+
+<section class="dashboard-section">
+
+    <div class="section-title-row">
+
+        <div>
+
+            <span class="section-label">
+                REQUEST MANAGEMENT
+            </span>
+
+            <h2>
+                Booking Requests
+            </h2>
+
+        </div>
+
+
+        <span
+            class="request-count">
+
+            4 Pending
+
+        </span>
+
+    </div>
+
+
+
+    <div class="request-list">
+
+
+        <!-- Request 1 -->
+
+        <div class="request-card">
+
+            <div class="request-avatar">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+
+            <div class="request-info">
+
+                <h3>
+                    Ananya Reddy
+                </h3>
+
+                <p>
+                    Green Valley CoLiving
+                </p>
+
+                <span>
+                    Requested a shared room
+                </span>
+
+            </div>
+
+
+            <div class="request-actions">
+
+                <button
+                    class="approve-btn"
+                    data-user="Ananya Reddy"
+                    type="button">
+
+                    Approve
+
+                </button>
+
+
+                <button
+                    class="reject-btn"
+                    data-user="Ananya Reddy"
+                    type="button">
+
+                    Reject
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Request 2 -->
+
+        <div class="request-card">
+
+            <div class="request-avatar">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+
+            <div class="request-info">
+
+                <h3>
+                    Rahul Kumar
+                </h3>
+
+                <p>
+                    City View Residence
+                </p>
+
+                <span>
+                    Requested a private room
+                </span>
+
+            </div>
+
+
+            <div class="request-actions">
+
+                <button
+                    class="approve-btn"
+                    data-user="Rahul Kumar"
+                    type="button">
+
+                    Approve
+
+                </button>
+
+
+                <button
+                    class="reject-btn"
+                    data-user="Rahul Kumar"
+                    type="button">
+
+                    Reject
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CURRENT TENANTS
+====================================================== -->
+
+<section class="dashboard-section">
+
+    <div class="section-title-row">
+
+        <div>
+
+            <span class="section-label">
+                TENANT MANAGEMENT
+            </span>
+
+            <h2>
+                Current Tenants
+            </h2>
+
+        </div>
+
+
+        <button
+            class="text-btn"
+            id="viewAllTenants"
+            type="button">
+
+            View All
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+
+
+    <div class="tenant-table-wrapper">
+
+        <table class="tenant-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Tenant
+                    </th>
+
+                    <th>
+                        Property
+                    </th>
+
+                    <th>
+                        Room
+                    </th>
+
+                    <th>
+                        Move-in Date
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        Ananya Reddy
+                    </td>
+
+                    <td>
+                        Green Valley CoLiving
+                    </td>
+
+                    <td>
+                        Room 201
+                    </td>
+
+                    <td>
+                        10 June 2026
+                    </td>
+
+                    <td>
+                        <span class="tenant-status">
+                            Active
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="tenant-action-btn"
+                            data-tenant="Ananya Reddy"
+                            type="button">
+
+                            View
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        Rahul Kumar
+                    </td>
+
+                    <td>
+                        City View Residence
+                    </td>
+
+                    <td>
+                        Room 105
+                    </td>
+
+                    <td>
+                        18 May 2026
+                    </td>
+
+                    <td>
+                        <span class="tenant-status">
+                            Active
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <button
+                            class="tenant-action-btn"
+                            data-tenant="Rahul Kumar"
+                            type="button">
+
+                            View
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ADD PROPERTY MODAL
+====================================================== -->
+
+<div
+    class="property-modal"
+    id="propertyModal">
+
+
+    <div class="property-modal-content">
+
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="section-label">
+                    PROPERTY MANAGEMENT
+                </span>
+
+                <h2>
+                    Add New Property
+                </h2>
+
+            </div>
+
+
+            <button
+                id="closePropertyModal"
+                type="button">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+
+        <form id="propertyForm">
+
+
+            <div class="form-group">
+
+                <label for="propertyName">
+                    Property Name
+                </label>
+
+                <input
+                    type="text"
+                    id="propertyName"
+                    placeholder="Enter property name"
+                    required>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="propertyLocation">
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    id="propertyLocation"
+                    placeholder="Enter city or location"
+                    required>
+
+            </div>
+
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="propertyRoomType">
+                        Room Type
+                    </label>
+
+                    <select
+                        id="propertyRoomType"
+                        required>
+
+                        <option value="">
+                            Select
+                        </option>
+
+                        <option value="Private">
+                            Private
+                        </option>
+
+                        <option value="Shared">
+                            Shared
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="propertyRent">
+                        Monthly Rent
+                    </label>
+
+                    <input
+                        type="number"
+                        id="propertyRent"
+                        placeholder="₹ Rent"
+                        min="0"
+                        required>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="propertyRooms">
+                        Number of Rooms
+                    </label>
+
+                    <input
+                        type="number"
+                        id="propertyRooms"
+                        placeholder="Rooms"
+                        min="1"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="propertyCapacity">
+                        Capacity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="propertyCapacity"
+                        placeholder="Capacity"
+                        min="1"
+                        required>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>
+                    Amenities
+                </label>
+
+
+                <div class="amenity-checkboxes">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="WiFi">
+
+                        WiFi
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Parking">
+
+                        Parking
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="AC">
+
+                        AC
+                    </label>
+
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="Laundry">
+
+                        Laundry
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelPropertyBtn"
+                    class="cancel-btn">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="save-property-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Property
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+
+            <a href="index.html"
+               class="footer-logo">
+
+                <i class="fa-solid fa-house"></i>
+
+                CoLive
+
+            </a>
+
+            <p>
+                Making shared living simple,
+                comfortable and connected.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Platform
+            </h3>
+
+            <a href="properties.html">
+                Properties
+            </a>
+
+            <a href="roommate.html">
+                Roommates
+            </a>
+
+            <a href="booking.html">
+                Bookings
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>
+                Owner
+            </h3>
+
+            <a href="owner-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="owner-properties.html">
+                Properties
+            </a>
+
+            <a href="owner-tenants.html">
+                Tenants
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 CoLive. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<script src="js/owner-dashboard.js"></script>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,836 @@
+/* ==========================================
+   ROOMMATE PAGE
+========================================== */
+
+.roommate-section {
+
+    background: #f8fafc;
+
+    padding: 60px 0 80px;
+
+    min-height: 700px;
+
+}
+
+
+/* ==========================================
+   ROOMMATE BANNER
+========================================== */
+
+.roommate-banner {
+
+    margin-top: 80px;
+
+    padding: 80px 8%;
+
+    text-align: center;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(37, 99, 235, 0.95),
+            rgba(16, 185, 129, 0.9)
+        );
+
+}
+
+.banner-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 7px 15px;
+
+    margin-bottom: 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+}
+
+.roommate-banner h1 {
+
+    color: #ffffff;
+
+    font-size: 42px;
+
+    margin-bottom: 15px;
+
+}
+
+.roommate-banner p {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+}
+
+
+/* ==========================================
+   PREFERENCE CARD
+========================================== */
+
+.preference-card {
+
+    background: #ffffff;
+
+    padding: 30px;
+
+    border-radius: 18px;
+
+    margin-bottom: 45px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+
+}
+
+.preference-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 25px;
+
+}
+
+.preference-heading h2 {
+
+    color: #1e293b;
+
+    font-size: 23px;
+
+    margin-bottom: 6px;
+
+}
+
+.preference-heading p {
+
+    color: #64748b;
+
+    font-size: 14px;
+
+}
+
+.preference-heading > i {
+
+    width: 45px;
+
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    border-radius: 10px;
+
+}
+
+
+/* ==========================================
+   PREFERENCE GRID
+========================================== */
+
+.preference-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 20px;
+
+}
+
+.preference-group label {
+
+    display: block;
+
+    color: #334155;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 9px;
+
+}
+
+.preference-group label i {
+
+    color: #2563eb;
+
+    margin-right: 5px;
+
+}
+
+.preference-group select {
+
+    width: 100%;
+
+    padding: 12px 13px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.preference-group select:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+
+}
+
+
+/* ==========================================
+   FIND ROOMMATES BUTTON
+========================================== */
+
+.find-roommates-btn {
+
+    display: block;
+
+    margin: 25px auto 0;
+
+    padding: 13px 28px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.find-roommates-btn:hover {
+
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==========================================
+   RESULTS HEADER
+========================================== */
+
+.results-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+.results-header h2 {
+
+    color: #1e293b;
+
+    font-size: 26px;
+
+    margin-bottom: 5px;
+
+}
+
+.results-header p {
+
+    color: #64748b;
+
+    font-size: 14px;
+
+}
+
+.sort-select {
+
+    padding: 10px 15px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    font-family: 'Poppins', sans-serif;
+
+    outline: none;
+
+    cursor: pointer;
+
+}
+
+
+/* ==========================================
+   ROOMMATE GRID
+========================================== */
+
+.roommate-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+}
+
+
+/* ==========================================
+   ROOMMATE CARD
+========================================== */
+
+.roommate-card {
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+
+    transition: 0.4s;
+
+}
+
+.roommate-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+}
+
+
+/* ==========================================
+   PROFILE TOP
+========================================== */
+
+.profile-top {
+
+    position: relative;
+
+    height: 190px;
+
+    background: #eff6ff;
+
+}
+
+.profile-image {
+
+    width: 100%;
+
+    height: 100%;
+
+    position: relative;
+
+}
+
+.profile-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+/* ==========================================
+   ONLINE DOT
+========================================== */
+
+.online-dot {
+
+    position: absolute;
+
+    bottom: 12px;
+
+    right: 15px;
+
+    width: 13px;
+
+    height: 13px;
+
+    background: #22c55e;
+
+    border: 3px solid #ffffff;
+
+    border-radius: 50%;
+
+}
+
+
+/* ==========================================
+   VERIFIED BADGE
+========================================== */
+
+.verified-profile {
+
+    position: absolute;
+
+    top: 12px;
+
+    right: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 5px 9px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    color: #15803d;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================
+   PROFILE INFORMATION
+========================================== */
+
+.profile-info {
+
+    padding: 22px;
+
+}
+
+.profile-info h3 {
+
+    color: #1e293b;
+
+    font-size: 19px;
+
+    margin-bottom: 6px;
+
+}
+
+.profile-location {
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-bottom: 18px;
+
+}
+
+.profile-location i {
+
+    color: #2563eb;
+
+    margin-right: 5px;
+
+}
+
+
+/* ==========================================
+   MATCH SCORE
+========================================== */
+
+.match-score {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 7px;
+
+}
+
+.match-score span {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+}
+
+.match-score strong {
+
+    color: #10b981;
+
+    font-size: 17px;
+
+}
+
+
+/* ==========================================
+   MATCH PROGRESS
+========================================== */
+
+.match-bar {
+
+    width: 100%;
+
+    height: 7px;
+
+    background: #e2e8f0;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    margin-bottom: 18px;
+
+}
+
+.match-progress {
+
+    height: 100%;
+
+    background: #10b981;
+
+    border-radius: 10px;
+
+}
+
+
+/* ==========================================
+   PROFILE DETAILS
+========================================== */
+
+.profile-details {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 13px 0;
+
+    border-top: 1px solid #e2e8f0;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    margin-bottom: 15px;
+
+}
+
+.profile-details span {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+}
+
+.profile-details i {
+
+    color: #2563eb;
+
+    margin-right: 5px;
+
+}
+
+
+/* ==========================================
+   INTEREST TAGS
+========================================== */
+
+.interest-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-bottom: 18px;
+
+}
+
+.interest-tags span {
+
+    padding: 5px 9px;
+
+    background: #f1f5f9;
+
+    color: #475569;
+
+    border-radius: 15px;
+
+    font-size: 11px;
+
+}
+
+
+/* ==========================================
+   CONNECT BUTTON
+========================================== */
+
+.connect-btn {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #2563eb;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #2563eb;
+
+    font-family: 'Poppins', sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.connect-btn:hover {
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+}
+
+
+/* ==========================================
+   NO RESULTS
+========================================== */
+
+.no-results {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 70px 20px;
+
+}
+
+.no-results i {
+
+    font-size: 45px;
+
+    color: #94a3b8;
+
+    margin-bottom: 20px;
+
+}
+
+.no-results h3 {
+
+    color: #334155;
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+
+}
+
+.no-results p {
+
+    color: #64748b;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 992px) {
+
+    .preference-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .roommate-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .roommate-banner h1 {
+
+        font-size: 36px;
+
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .roommate-banner {
+
+        margin-top: 70px;
+
+        padding: 60px 6%;
+
+    }
+
+    .roommate-banner h1 {
+
+        font-size: 30px;
+
+    }
+
+    .roommate-banner p {
+
+        font-size: 14px;
+
+    }
+
+    .preference-card {
+
+        padding: 22px;
+
+    }
+
+    .preference-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .roommate-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .results-header {
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+    .results-header h2 {
+
+        font-size: 22px;
+
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE - SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .roommate-section {
+
+        padding: 45px 5% 60px;
+
+    }
+
+    .results-header {
+
+        flex-direction: column;
+
+    }
+
+    .sort-select {
+
+        width: 100%;
+
+    }
+
+    .preference-heading {
+
+        gap: 15px;
+
+    }
+
+    .preference-heading h2 {
+
+        font-size: 20px;
+
+    }
+
+}

@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ==========================================
+         BASIC META INFORMATION
+    =========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Property Details | CoLiving</title>
+
+
+    <!-- ==========================================
+         GOOGLE FONT
+    =========================================== -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         FONT AWESOME
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- ==========================================
+         COMMON CSS
+    =========================================== -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- ==========================================
+         PROPERTY DETAILS CSS
+    =========================================== -->
+
+    <link rel="stylesheet" href="css/property-details.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>CoLiving</span>
+
+            </div>
+
+
+            <!-- Navigation Links -->
+
+            <ul class="nav-menu">
+
+                <li>
+
+                    <a href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="properties.html">
+
+                        Properties
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="roommate.html">
+
+                        Roommates
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="about.html">
+
+                        About
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="contact.html">
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <!-- Navigation Buttons -->
+
+            <div class="nav-buttons">
+
+                <a href="login.html" class="login-btn">
+
+                    Login
+
+                </a>
+
+
+                <a href="register.html" class="register-btn">
+
+                    Register
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         PROPERTY DETAILS
+    =========================================== -->
+
+    <main class="property-details">
+
+
+        <!-- ======================================
+             BACK TO PROPERTIES
+        ======================================= -->
+
+        <div class="container">
+
+            <a href="properties.html" class="back-link">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Properties
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ======================================
+             PROPERTY IMAGE GALLERY
+        ======================================= -->
+
+        <section class="property-gallery">
+
+            <div class="container">
+
+                <div class="gallery-grid">
+
+
+                    <!-- Main Image -->
+
+                    <div class="main-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200"
+                            alt="Sunrise Co-Living Property"
+                        >
+
+                    </div>
+
+
+                    <!-- Second Image -->
+
+                    <div class="gallery-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+                            alt="CoLiving Bedroom"
+                        >
+
+                    </div>
+
+
+                    <!-- Third Image -->
+
+                    <div class="gallery-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=800"
+                            alt="CoLiving Kitchen"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ======================================
+             PROPERTY INFORMATION
+        ======================================= -->
+
+        <section class="property-information">
+
+            <div class="container">
+
+                <div class="details-layout">
+
+
+                    <!-- ==================================
+                         LEFT CONTENT
+                    =================================== -->
+
+                    <div class="details-main">
+
+
+                        <!-- Property Title -->
+
+                        <div class="property-heading">
+
+                            <div>
+
+                                <span class="verified-badge">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                    Verified Property
+
+                                </span>
+
+
+                                <h1>
+
+                                    Sunrise Co-Living
+
+                                </h1>
+
+
+                                <p class="location">
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                    Hyderabad, Telangana
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- Favorite -->
+
+                            <button
+                                class="favorite-btn"
+                                id="favoriteBtn"
+                                aria-label="Add property to favorites"
+                            >
+
+                                <i class="fa-regular fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             PROPERTY QUICK INFORMATION
+                        =================================== -->
+
+                        <div class="property-stats">
+
+
+                            <div class="stat-box">
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                <div>
+
+                                    <span>Monthly Rent</span>
+
+                                    <strong>₹7,500</strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="stat-box">
+
+                                <i class="fa-solid fa-wallet"></i>
+
+                                <div>
+
+                                    <span>Deposit</span>
+
+                                    <strong>₹15,000</strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="stat-box">
+
+                                <i class="fa-solid fa-bed"></i>
+
+                                <div>
+
+                                    <span>Room Type</span>
+
+                                    <strong>Shared Room</strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="stat-box">
+
+                                <i class="fa-solid fa-users"></i>
+
+                                <div>
+
+                                    <span>Capacity</span>
+
+                                    <strong>3 People</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             DESCRIPTION
+                        =================================== -->
+
+                        <div class="details-card">
+
+                            <h2>About This Property</h2>
+
+                            <p>
+
+                                Sunrise Co-Living is a comfortable shared
+                                accommodation designed for students and
+                                working professionals. The property provides
+                                a friendly community environment with
+                                essential amenities and convenient access
+                                to nearby workplaces, colleges, restaurants,
+                                and transportation.
+
+                            </p>
+
+                            <p>
+
+                                The property offers clean rooms, common
+                                spaces, security facilities, and flexible
+                                shared-living options.
+
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             AMENITIES
+                        =================================== -->
+
+                        <div class="details-card">
+
+                            <h2>Amenities</h2>
+
+
+                            <div class="amenities-grid">
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-wifi"></i>
+
+                                    <span>Free Wi-Fi</span>
+
+                                </div>
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-snowflake"></i>
+
+                                    <span>Air Conditioning</span>
+
+                                </div>
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-bolt"></i>
+
+                                    <span>Power Backup</span>
+
+                                </div>
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-shirt"></i>
+
+                                    <span>Laundry</span>
+
+                                </div>
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-utensils"></i>
+
+                                    <span>Kitchen</span>
+
+                                </div>
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-car"></i>
+
+                                    <span>Parking</span>
+
+                                </div>
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-shield-halved"></i>
+
+                                    <span>Security</span>
+
+                                </div>
+
+
+                                <div class="amenity">
+
+                                    <i class="fa-solid fa-broom"></i>
+
+                                    <span>Housekeeping</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             HOUSE RULES
+                        =================================== -->
+
+                        <div class="details-card">
+
+                            <h2>House Rules</h2>
+
+
+                            <ul class="rules-list">
+
+                                <li>
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Maintain cleanliness in shared areas.
+
+                                </li>
+
+
+                                <li>
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Guests should follow property guidelines.
+
+                                </li>
+
+
+                                <li>
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Quiet hours should be respected.
+
+                                </li>
+
+
+                                <li>
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    No smoking inside the property.
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             ROOMMATE COMPATIBILITY
+                        =================================== -->
+
+                        <div class="details-card">
+
+                            <div class="compatibility-heading">
+
+                                <div>
+
+                                    <h2>Roommate Compatibility</h2>
+
+                                    <p>
+
+                                        Based on your selected lifestyle
+                                        preferences.
+
+                                    </p>
+
+                                </div>
+
+                                <div class="compatibility-score">
+
+                                    <strong>85%</strong>
+
+                                    <span>Match</span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="compatibility-bar">
+
+                                <div class="compatibility-progress"></div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ==================================
+                         RIGHT SIDEBAR
+                    =================================== -->
+
+                    <aside class="details-sidebar">
+
+
+                        <!-- Booking Card -->
+
+                        <div class="booking-card">
+
+                            <h2>Interested in this property?</h2>
+
+                            <p>
+
+                                Send a request to the property manager
+                                to start your booking process.
+
+                            </p>
+
+
+                            <button
+                                class="booking-btn"
+                                id="bookingBtn"
+                            >
+
+                                <i class="fa-solid fa-paper-plane"></i>
+
+                                Send Booking Request
+
+                            </button>
+
+
+                            <button
+                                class="contact-owner-btn"
+                                id="contactOwnerBtn"
+                            >
+
+                                <i class="fa-solid fa-message"></i>
+
+                                Contact Owner
+
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- Owner Card -->
+
+                        <div class="owner-card">
+
+                            <h3>Property Manager</h3>
+
+
+                            <div class="owner-info">
+
+                                <div class="owner-avatar">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                </div>
+
+
+                                <div>
+
+                                    <strong>Rahul Kumar</strong>
+
+                                    <span>
+
+                                        Verified Manager
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="owner-rating">
+
+                                <i class="fa-solid fa-star"></i>
+
+                                <strong>4.8</strong>
+
+                                <span>
+
+                                    Property Rating
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Availability Card -->
+
+                        <div class="availability-card">
+
+                            <h3>Availability</h3>
+
+
+                            <div class="availability-item">
+
+                                <i class="fa-solid fa-calendar-check"></i>
+
+                                <div>
+
+                                    <span>Available From</span>
+
+                                    <strong>15 August 2026</strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="availability-item">
+
+                                <i class="fa-solid fa-door-open"></i>
+
+                                <div>
+
+                                    <span>Rooms Available</span>
+
+                                    <strong>2 Rooms</strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-container">
+
+
+                <div class="footer-box">
+
+                    <h2>CoLiving</h2>
+
+                    <p>
+
+                        Find safe, affordable, and verified shared
+                        accommodations with compatible roommates.
+
+                    </p>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li>
+
+                            <a href="index.html">Home</a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="properties.html">Properties</a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="roommate.html">Roommates</a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="about.html">About</a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Contact</h3>
+
+                    <p>
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        support@coliving.com
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        +91 98765 43210
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="copyright">
+
+                <p>
+
+                    © 2026 CoLiving Space Platform.
+                    All Rights Reserved.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="js/property-details.js"></script>
+
+</body>
+
+</html>

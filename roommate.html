@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Roommates | CoLiving</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- Common CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- Roommate CSS -->
+
+    <link rel="stylesheet" href="css/roommate.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>CoLiving</span>
+
+            </div>
+
+
+            <!-- Navigation Menu -->
+
+            <ul class="nav-menu">
+
+                <li>
+
+                    <a href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="properties.html">
+
+                        Properties
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a
+                        href="roommate.html"
+                        class="active"
+                    >
+
+                        Roommates
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="about.html">
+
+                        About
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="contact.html">
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <!-- Navigation Buttons -->
+
+            <div class="nav-buttons">
+
+                <a
+                    href="login.html"
+                    class="login-btn"
+                >
+
+                    Login
+
+                </a>
+
+
+                <a
+                    href="register.html"
+                    class="register-btn"
+                >
+
+                    Register
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         ROOMMATE PAGE BANNER
+    =========================================== -->
+
+    <section class="roommate-banner">
+
+        <div class="container">
+
+            <span class="banner-tag">
+
+                <i class="fa-solid fa-user-group"></i>
+
+                Find Your Community
+
+            </span>
+
+
+            <h1>
+
+                Find Your Perfect Roommate
+
+            </h1>
+
+
+            <p>
+
+                Connect with compatible people based on
+                lifestyle, budget, location, and preferences.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         ROOMMATE SECTION
+    =========================================== -->
+
+    <main class="roommate-section">
+
+        <div class="container">
+
+
+            <!-- ======================================
+                 SEARCH / PREFERENCE PANEL
+            ======================================= -->
+
+            <div class="preference-card">
+
+                <div class="preference-heading">
+
+                    <div>
+
+                        <h2>
+
+                            Set Your Preferences
+
+                        </h2>
+
+                        <p>
+
+                            Select your preferences to find
+                            compatible roommates.
+
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-sliders"></i>
+
+                </div>
+
+
+                <div class="preference-grid">
+
+
+                    <!-- Location -->
+
+                    <div class="preference-group">
+
+                        <label for="roommateLocation">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Preferred Location
+
+                        </label>
+
+
+                        <select id="roommateLocation">
+
+                            <option value="all">
+
+                                All Locations
+
+                            </option>
+
+                            <option value="hyderabad">
+
+                                Hyderabad
+
+                            </option>
+
+                            <option value="bangalore">
+
+                                Bengaluru
+
+                            </option>
+
+                            <option value="chennai">
+
+                                Chennai
+
+                            </option>
+
+                            <option value="pune">
+
+                                Pune
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Budget -->
+
+                    <div class="preference-group">
+
+                        <label for="roommateBudget">
+
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                            Monthly Budget
+
+                        </label>
+
+
+                        <select id="roommateBudget">
+
+                            <option value="all">
+
+                                Any Budget
+
+                            </option>
+
+                            <option value="5000">
+
+                                Up to ₹5,000
+
+                            </option>
+
+                            <option value="8000">
+
+                                Up to ₹8,000
+
+                            </option>
+
+                            <option value="12000">
+
+                                Up to ₹12,000
+
+                            </option>
+
+                            <option value="15000">
+
+                                Up to ₹15,000
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Lifestyle -->
+
+                    <div class="preference-group">
+
+                        <label for="lifestyle">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                            Lifestyle
+
+                        </label>
+
+
+                        <select id="lifestyle">
+
+                            <option value="all">
+
+                                Any Lifestyle
+
+                            </option>
+
+                            <option value="quiet">
+
+                                Quiet & Peaceful
+
+                            </option>
+
+                            <option value="social">
+
+                                Social & Friendly
+
+                            </option>
+
+                            <option value="balanced">
+
+                                Balanced
+
+                            </option>
+
+                            <option value="fitness">
+
+                                Fitness Focused
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Room Type -->
+
+                    <div class="preference-group">
+
+                        <label for="roomPreference">
+
+                            <i class="fa-solid fa-bed"></i>
+
+                            Room Preference
+
+                        </label>
+
+
+                        <select id="roomPreference">
+
+                            <option value="all">
+
+                                Any Room Type
+
+                            </option>
+
+                            <option value="shared">
+
+                                Shared Room
+
+                            </option>
+
+                            <option value="private">
+
+                                Private Room
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="find-roommates-btn"
+                    id="findRoommatesBtn"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Find Compatible Roommates
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 RESULTS HEADER
+            ======================================= -->
+
+            <div class="results-header">
+
+                <div>
+
+                    <h2>
+
+                        Recommended Roommates
+
+                    </h2>
+
+                    <p id="resultCount">
+
+                        6 compatible profiles found
+
+                    </p>
+
+                </div>
+
+
+                <select
+                    class="sort-select"
+                    id="sortRoommates"
+                >
+
+                    <option value="match">
+
+                        Highest Match
+
+                    </option>
+
+                    <option value="budget">
+
+                        Budget
+
+                    </option>
+
+                    <option value="name">
+
+                        Name
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 ROOMMATE CARDS
+            ======================================= -->
+
+            <div
+                class="roommate-grid"
+                id="roommateGrid"
+            >
+
+
+                <!-- ==================================
+                     ROOMMATE 1
+                =================================== -->
+
+                <article
+                    class="roommate-card"
+                    data-location="hyderabad"
+                    data-budget="7500"
+                    data-lifestyle="quiet"
+                    data-room="shared"
+                    data-match="94"
+                    data-name="Ananya Sharma"
+                >
+
+                    <div class="profile-top">
+
+                        <div class="profile-image">
+
+                            <img
+                                src="https://i.pravatar.cc/300?img=47"
+                                alt="Ananya Sharma"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <span class="verified-profile">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Verified
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <h3>Ananya Sharma</h3>
+
+                        <p class="profile-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Hyderabad
+
+                        </p>
+
+
+                        <div class="match-score">
+
+                            <span>Compatibility</span>
+
+                            <strong>94%</strong>
+
+                        </div>
+
+
+                        <div class="match-bar">
+
+                            <div
+                                class="match-progress"
+                                style="width: 94%;"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="profile-details">
+
+                            <span>
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                ₹7,500
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-bed"></i>
+
+                                Shared
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="interest-tags">
+
+                            <span>Reading</span>
+
+                            <span>Music</span>
+
+                            <span>Cooking</span>
+
+                        </div>
+
+
+                        <button
+                            class="connect-btn"
+                            data-name="Ananya Sharma"
+                        >
+
+                            View Profile
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     ROOMMATE 2
+                =================================== -->
+
+                <article
+                    class="roommate-card"
+                    data-location="bangalore"
+                    data-budget="9000"
+                    data-lifestyle="social"
+                    data-room="private"
+                    data-match="91"
+                    data-name="Rahul Verma"
+                >
+
+                    <div class="profile-top">
+
+                        <div class="profile-image">
+
+                            <img
+                                src="https://i.pravatar.cc/300?img=12"
+                                alt="Rahul Verma"
+                            >
+
+                            <span class="online-dot"></span>
+
+                        </div>
+
+
+                        <span class="verified-profile">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Verified
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <h3>Rahul Verma</h3>
+
+                        <p class="profile-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Bengaluru
+
+                        </p>
+
+
+                        <div class="match-score">
+
+                            <span>Compatibility</span>
+
+                            <strong>91%</strong>
+
+                        </div>
+
+
+                        <div class="match-bar">
+
+                            <div
+                                class="match-progress"
+                                style="width: 91%;"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="profile-details">
+
+                            <span>
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                ₹9,000
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-bed"></i>
+
+                                Private
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="interest-tags">
+
+                            <span>Travel</span>
+
+                            <span>Sports</span>
+
+                            <span>Movies</span>
+
+                        </div>
+
+
+                        <button
+                            class="connect-btn"
+                            data-name="Rahul Verma"
+                        >
+
+                            View Profile
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     ROOMMATE 3
+                =================================== -->
+
+                <article
+                    class="roommate-card"
+                    data-location="chennai"
+                    data-budget="6500"
+                    data-lifestyle="balanced"
+                    data-room="shared"
+                    data-match="89"
+                    data-name="Priya Reddy"
+                >
+
+                    <div class="profile-top">
+
+                        <div class="profile-image">
+
+                            <img
+                                src="https://i.pravatar.cc/300?img=44"
+                                alt="Priya Reddy"
+                            >
+
+                        </div>
+
+
+                        <span class="verified-profile">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Verified
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <h3>Priya Reddy</h3>
+
+                        <p class="profile-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Chennai
+
+                        </p>
+
+
+                        <div class="match-score">
+
+                            <span>Compatibility</span>
+
+                            <strong>89%</strong>
+
+                        </div>
+
+
+                        <div class="match-bar">
+
+                            <div
+                                class="match-progress"
+                                style="width: 89%;"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="profile-details">
+
+                            <span>
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                ₹6,500
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-bed"></i>
+
+                                Shared
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="interest-tags">
+
+                            <span>Art</span>
+
+                            <span>Travel</span>
+
+                            <span>Cooking</span>
+
+                        </div>
+
+
+                        <button
+                            class="connect-btn"
+                            data-name="Priya Reddy"
+                        >
+
+                            View Profile
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     ROOMMATE 4
+                =================================== -->
+
+                <article
+                    class="roommate-card"
+                    data-location="pune"
+                    data-budget="11000"
+                    data-lifestyle="fitness"
+                    data-room="private"
+                    data-match="87"
+                    data-name="Arjun Mehta"
+                >
+
+                    <div class="profile-top">
+
+                        <div class="profile-image">
+
+                            <img
+                                src="https://i.pravatar.cc/300?img=11"
+                                alt="Arjun Mehta"
+                            >
+
+                        </div>
+
+
+                        <span class="verified-profile">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Verified
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <h3>Arjun Mehta</h3>
+
+                        <p class="profile-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Pune
+
+                        </p>
+
+
+                        <div class="match-score">
+
+                            <span>Compatibility</span>
+
+                            <strong>87%</strong>
+
+                        </div>
+
+
+                        <div class="match-bar">
+
+                            <div
+                                class="match-progress"
+                                style="width: 87%;"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="profile-details">
+
+                            <span>
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                ₹11,000
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-bed"></i>
+
+                                Private
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="interest-tags">
+
+                            <span>Gym</span>
+
+                            <span>Fitness</span>
+
+                            <span>Food</span>
+
+                        </div>
+
+
+                        <button
+                            class="connect-btn"
+                            data-name="Arjun Mehta"
+                        >
+
+                            View Profile
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     ROOMMATE 5
+                =================================== -->
+
+                <article
+                    class="roommate-card"
+                    data-location="hyderabad"
+                    data-budget="8500"
+                    data-lifestyle="social"
+                    data-room="shared"
+                    data-match="84"
+                    data-name="Sneha Kapoor"
+                >
+
+                    <div class="profile-top">
+
+                        <div class="profile-image">
+
+                            <img
+                                src="https://i.pravatar.cc/300?img=32"
+                                alt="Sneha Kapoor"
+                            >
+
+                        </div>
+
+
+                        <span class="verified-profile">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Verified
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <h3>Sneha Kapoor</h3>
+
+                        <p class="profile-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Hyderabad
+
+                        </p>
+
+
+                        <div class="match-score">
+
+                            <span>Compatibility</span>
+
+                            <strong>84%</strong>
+
+                        </div>
+
+
+                        <div class="match-bar">
+
+                            <div
+                                class="match-progress"
+                                style="width: 84%;"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="profile-details">
+
+                            <span>
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                ₹8,500
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-bed"></i>
+
+                                Shared
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="interest-tags">
+
+                            <span>Movies</span>
+
+                            <span>Music</span>
+
+                            <span>Dance</span>
+
+                        </div>
+
+
+                        <button
+                            class="connect-btn"
+                            data-name="Sneha Kapoor"
+                        >
+
+                            View Profile
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- ==================================
+                     ROOMMATE 6
+                =================================== -->
+
+                <article
+                    class="roommate-card"
+                    data-location="bangalore"
+                    data-budget="12000"
+                    data-lifestyle="quiet"
+                    data-room="private"
+                    data-match="81"
+                    data-name="Karthik Rao"
+                >
+
+                    <div class="profile-top">
+
+                        <div class="profile-image">
+
+                            <img
+                                src="https://i.pravatar.cc/300?img=13"
+                                alt="Karthik Rao"
+                            >
+
+                        </div>
+
+
+                        <span class="verified-profile">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Verified
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="profile-info">
+
+                        <h3>Karthik Rao</h3>
+
+                        <p class="profile-location">
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            Bengaluru
+
+                        </p>
+
+
+                        <div class="match-score">
+
+                            <span>Compatibility</span>
+
+                            <strong>81%</strong>
+
+                        </div>
+
+
+                        <div class="match-bar">
+
+                            <div
+                                class="match-progress"
+                                style="width: 81%;"
+                            ></div>
+
+                        </div>
+
+
+                        <div class="profile-details">
+
+                            <span>
+
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                                ₹12,000
+
+                            </span>
+
+
+                            <span>
+
+                                <i class="fa-solid fa-bed"></i>
+
+                                Private
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="interest-tags">
+
+                            <span>Reading</span>
+
+                            <span>Gaming</span>
+
+                            <span>Technology</span>
+
+                        </div>
+
+
+                        <button
+                            class="connect-btn"
+                            data-name="Karthik Rao"
+                        >
+
+                            View Profile
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- No Results Message -->
+
+            <div
+                class="no-results"
+                id="noResults"
+            >
+
+                <i class="fa-solid fa-user-slash"></i>
+
+                <h3>No compatible roommates found</h3>
+
+                <p>
+
+                    Try changing your preferences and search again.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-container">
+
+
+                <div class="footer-box">
+
+                    <h2>CoLiving</h2>
+
+                    <p>
+
+                        Find safe, affordable, and verified shared
+                        accommodations with compatible roommates.
+
+                    </p>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li>
+                            <a href="index.html">Home</a>
+                        </li>
+
+                        <li>
+                            <a href="properties.html">Properties</a>
+                        </li>
+
+                        <li>
+                            <a href="roommate.html">Roommates</a>
+                        </li>
+
+                        <li>
+                            <a href="about.html">About</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Contact</h3>
+
+                    <p>
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        support@coliving.com
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        +91 98765 43210
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="copyright">
+
+                <p>
+
+                    © 2026 CoLiving Space Platform.
+                    All Rights Reserved.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         ROOMMATE JAVASCRIPT
+    =========================================== -->
+
+    <script src="js/roommate.js"></script>
+
+</body>
+
+</html>

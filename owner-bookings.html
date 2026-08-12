@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CoLive Owner Bookings - Manage tenant booking requests."
+    >
+
+    <title>Bookings | CoLive</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <!-- Owner Bookings CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/owner-bookings.css"
+    >
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-house"></i>
+                CoLive
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="owner.html">
+                    Dashboard
+                </a>
+
+                <a href="owner-properties.html">
+                    My Properties
+                </a>
+
+                <a href="owner-tenants.html">
+                    Tenants
+                </a>
+
+                <a href="owner-bookings.html" class="active">
+                    Bookings
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+            </nav>
+
+            <a href="../index.html" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         PAGE BANNER
+    ========================================== -->
+
+    <section class="owner-bookings-banner">
+
+        <div class="banner-content">
+
+            <span class="banner-label">
+                OWNER PANEL
+            </span>
+
+            <h1>
+                Booking Requests
+            </h1>
+
+            <p>
+                Review and manage booking requests from tenants.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="owner-bookings-section">
+
+        <div class="owner-bookings-container">
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+                    <h2>
+                        Manage Bookings
+                    </h2>
+
+                    <p>
+                        Review tenant requests and update their booking status.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 BOOKING STATISTICS
+            ========================================== -->
+
+            <div class="booking-statistics">
+
+                <div class="booking-stat-card">
+
+                    <div class="stat-icon pending-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <span>
+                            Pending
+                        </span>
+
+                        <strong id="pendingCount">
+                            2
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-stat-card">
+
+                    <div class="stat-icon approved-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>
+                            Approved
+                        </span>
+
+                        <strong id="approvedCount">
+                            2
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-stat-card">
+
+                    <div class="stat-icon rejected-icon">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+
+                    <div>
+                        <span>
+                            Rejected
+                        </span>
+
+                        <strong id="rejectedCount">
+                            1
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="booking-stat-card">
+
+                    <div class="stat-icon total-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <span>
+                            Total Requests
+                        </span>
+
+                        <strong id="totalBookingCount">
+                            5
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 FILTER BAR
+            ========================================== -->
+
+            <div class="booking-filter-bar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="bookingSearch"
+                        placeholder="Search tenant or property..."
+                    >
+
+                </div>
+
+
+                <select id="bookingStatusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="approved">
+                        Approved
+                    </option>
+
+                    <option value="rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    id="clearBookingFilters"
+                    class="clear-filter-btn"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 BOOKING LIST
+            ========================================== -->
+
+            <div
+                class="booking-list"
+                id="bookingList"
+            >
+
+                <!-- BOOKING 1 -->
+
+                <article
+                    class="booking-card"
+                    data-status="pending"
+                    data-tenant="Rahul Kumar"
+                    data-property="Sunrise Shared Apartment"
+                >
+
+                    <div class="booking-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+
+                    <div class="booking-main">
+
+                        <div class="booking-top">
+
+                            <div>
+
+                                <h3>
+                                    Rahul Kumar
+                                </h3>
+
+                                <p>
+                                    <i class="fa-solid fa-envelope"></i>
+                                    rahul@example.com
+                                </p>
+
+                            </div>
+
+                            <span class="booking-status pending">
+                                Pending
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-details">
+
+                            <div>
+                                <span>Property</span>
+
+                                <strong>
+                                    Sunrise Shared Apartment
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Room Type</span>
+
+                                <strong>
+                                    Shared
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Move-in Date</span>
+
+                                <strong>
+                                    20 Aug 2026
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Monthly Rent</span>
+
+                                <strong>
+                                    ₹8,500
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-tenant="Rahul Kumar"
+                            >
+                                <i class="fa-solid fa-check"></i>
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-tenant="Rahul Kumar"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                                Reject
+                            </button>
+
+                            <button
+                                type="button"
+                                class="details-btn"
+                                data-tenant="Rahul Kumar"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                Details
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BOOKING 2 -->
+
+                <article
+                    class="booking-card"
+                    data-status="pending"
+                    data-tenant="Sneha Reddy"
+                    data-property="Urban CoLiving Space"
+                >
+
+                    <div class="booking-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+
+                    <div class="booking-main">
+
+                        <div class="booking-top">
+
+                            <div>
+
+                                <h3>
+                                    Sneha Reddy
+                                </h3>
+
+                                <p>
+                                    <i class="fa-solid fa-envelope"></i>
+                                    sneha@example.com
+                                </p>
+
+                            </div>
+
+                            <span class="booking-status pending">
+                                Pending
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-details">
+
+                            <div>
+                                <span>Property</span>
+
+                                <strong>
+                                    Urban CoLiving Space
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Room Type</span>
+
+                                <strong>
+                                    Private
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Move-in Date</span>
+
+                                <strong>
+                                    25 Aug 2026
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Monthly Rent</span>
+
+                                <strong>
+                                    ₹10,000
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-tenant="Sneha Reddy"
+                            >
+                                <i class="fa-solid fa-check"></i>
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-tenant="Sneha Reddy"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                                Reject
+                            </button>
+
+                            <button
+                                type="button"
+                                class="details-btn"
+                                data-tenant="Sneha Reddy"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                Details
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BOOKING 3 -->
+
+                <article
+                    class="booking-card"
+                    data-status="approved"
+                    data-tenant="Arjun Sharma"
+                    data-property="Green View Rooms"
+                >
+
+                    <div class="booking-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+
+                    <div class="booking-main">
+
+                        <div class="booking-top">
+
+                            <div>
+
+                                <h3>
+                                    Arjun Sharma
+                                </h3>
+
+                                <p>
+                                    <i class="fa-solid fa-envelope"></i>
+                                    arjun@example.com
+                                </p>
+
+                            </div>
+
+                            <span class="booking-status approved">
+                                Approved
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-details">
+
+                            <div>
+                                <span>Property</span>
+
+                                <strong>
+                                    Green View Rooms
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Room Type</span>
+
+                                <strong>
+                                    Shared
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Move-in Date</span>
+
+                                <strong>
+                                    15 Aug 2026
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Monthly Rent</span>
+
+                                <strong>
+                                    ₹7,500
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                type="button"
+                                class="details-btn"
+                                data-tenant="Arjun Sharma"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                Details
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BOOKING 4 -->
+
+                <article
+                    class="booking-card"
+                    data-status="approved"
+                    data-tenant="Priya Singh"
+                    data-property="Sunrise Shared Apartment"
+                >
+
+                    <div class="booking-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+
+                    <div class="booking-main">
+
+                        <div class="booking-top">
+
+                            <div>
+
+                                <h3>
+                                    Priya Singh
+                                </h3>
+
+                                <p>
+                                    <i class="fa-solid fa-envelope"></i>
+                                    priya@example.com
+                                </p>
+
+                            </div>
+
+                            <span class="booking-status approved">
+                                Approved
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-details">
+
+                            <div>
+                                <span>Property</span>
+
+                                <strong>
+                                    Sunrise Shared Apartment
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Room Type</span>
+
+                                <strong>
+                                    Shared
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Move-in Date</span>
+
+                                <strong>
+                                    10 Aug 2026
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Monthly Rent</span>
+
+                                <strong>
+                                    ₹8,500
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                type="button"
+                                class="details-btn"
+                                data-tenant="Priya Singh"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                Details
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BOOKING 5 -->
+
+                <article
+                    class="booking-card"
+                    data-status="rejected"
+                    data-tenant="Kiran Kumar"
+                    data-property="City Nest Rooms"
+                >
+
+                    <div class="booking-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+
+                    <div class="booking-main">
+
+                        <div class="booking-top">
+
+                            <div>
+
+                                <h3>
+                                    Kiran Kumar
+                                </h3>
+
+                                <p>
+                                    <i class="fa-solid fa-envelope"></i>
+                                    kiran@example.com
+                                </p>
+
+                            </div>
+
+                            <span class="booking-status rejected">
+                                Rejected
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-details">
+
+                            <div>
+                                <span>Property</span>
+
+                                <strong>
+                                    City Nest Rooms
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Room Type</span>
+
+                                <strong>
+                                    Private
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Move-in Date</span>
+
+                                <strong>
+                                    05 Aug 2026
+                                </strong>
+                            </div>
+
+
+                            <div>
+                                <span>Monthly Rent</span>
+
+                                <strong>
+                                    ₹9,000
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                type="button"
+                                class="details-btn"
+                                data-tenant="Kiran Kumar"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                Details
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- NO RESULTS -->
+
+            <div
+                class="no-bookings"
+                id="noBookings"
+            >
+
+                <i class="fa-solid fa-calendar-xmark"></i>
+
+                <h3>
+                    No Booking Requests Found
+                </h3>
+
+                <p>
+                    Try changing your search or filter options.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>
+                    <i class="fa-solid fa-house"></i>
+                    CoLive
+                </h3>
+
+                <p>
+                    Find shared living spaces and compatible
+                    roommates with ease.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a href="properties.html">
+                    Properties
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 CoLive. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Owner Bookings JavaScript -->
+    <script src="../js/owner-bookings.js"></script>
+
+</body>
+
+</html>

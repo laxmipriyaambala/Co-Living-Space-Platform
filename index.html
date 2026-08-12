@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic Page Information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Co-Living Space Platform</title>
+
+    <!-- Google Font (Poppins) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+    <!-- ===========================
+         HEADER SECTION
+    ============================ -->
+    <header>
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fa-solid fa-house"></i>
+                <span>CoLiving</span>
+            </div>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html">Properties</a></li>
+                <li><a href="roommate.html">Roommates</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <!-- Login & Register Buttons -->
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Register</a>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ===========================
+         MAIN CONTENT
+    ============================ -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Find Your Perfect Shared Living Space
+                </h1>
+
+                <p>
+                    Discover verified shared rooms, trusted roommates,
+                    and affordable co-living spaces for students
+                    and working professionals.
+                </p>
+
+                <a href="properties.html" class="hero-btn">
+                    Explore Properties
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <h2>Search Your Ideal Room</h2>
+
+            <form class="search-form">
+
+                <!-- Location -->
+                <input type="text"
+                    placeholder="Enter Location">
+
+                <!-- Budget -->
+                <select>
+
+                    <option>Select Budget</option>
+
+                    <option>₹5,000 - ₹8,000</option>
+
+                    <option>₹8,000 - ₹12,000</option>
+
+                    <option>₹12,000+</option>
+
+                </select>
+
+                <!-- Room Type -->
+                <select>
+
+                    <option>Room Type</option>
+
+                    <option>Shared Room</option>
+
+                    <option>Private Room</option>
+
+                </select>
+
+                <!-- Search Button -->
+                <button type="submit">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Featured Properties -->
+        <!-- ==========================================
+     FEATURED PROPERTIES SECTION
+========================================== -->
+
+<section class="featured-properties">
+
+    <div class="container">
+
+        <h2>Featured Properties</h2>
+
+        <div class="property-container">
+
+            <!-- Property Card 1 -->
+
+            <div class="property-card">
+
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800"
+                    alt="Property">
+
+                <div class="property-info">
+
+                    <h3>Sunrise Co-Living</h3>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Hyderabad
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-bed"></i>
+                        Shared Room
+                    </p>
+
+                    <p class="price">
+                        ₹7,500 / Month
+                    </p>
+
+                    <div class="amenities">
+
+                        <span>WiFi</span>
+
+                        <span>AC</span>
+
+                        <span>Parking</span>
+
+                    </div>
+
+                    <a href="property-details.html" class="view-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Property Card 2 -->
+
+            <div class="property-card">
+
+                <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=800"
+                    alt="Property">
+
+                <div class="property-info">
+
+                    <h3>Green Nest Living</h3>
+
+                    <p>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Bengaluru
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-bed"></i>
+
+                        Private Room
+
+                    </p>
+
+                    <p class="price">
+
+                        ₹10,500 / Month
+
+                    </p>
+
+                    <div class="amenities">
+
+                        <span>WiFi</span>
+
+                        <span>Gym</span>
+
+                        <span>Laundry</span>
+
+                    </div>
+
+                    <a href="property-details.html" class="view-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Property Card 3 -->
+
+            <div class="property-card">
+
+                <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?w=800"
+                    alt="Property">
+
+                <div class="property-info">
+
+                    <h3>Urban Stay House</h3>
+
+                    <p>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Chennai
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-bed"></i>
+
+                        Shared Room
+
+                    </p>
+
+                    <p class="price">
+
+                        ₹8,500 / Month
+
+                    </p>
+
+                    <div class="amenities">
+
+                        <span>WiFi</span>
+
+                        <span>Kitchen</span>
+
+                        <span>Security</span>
+
+                    </div>
+
+                    <a href="property-details.html" class="view-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Why Choose Us -->
+        <!-- ==========================================
+     WHY CHOOSE US SECTION
+========================================== -->
+
+<section class="why-us">
+
+    <div class="container">
+
+        <h2>Why Choose CoLiving?</h2>
+
+        <div class="why-container">
+
+            <!-- Card 1 -->
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <h3>Verified Properties</h3>
+
+                <p>
+                    Every property is verified to ensure a safe and reliable
+                    accommodation experience.
+                </p>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-user-group"></i>
+
+                <h3>Smart Roommate Matching</h3>
+
+                <p>
+                    Find roommates based on lifestyle, budget,
+                    gender preference, and interests.
+                </p>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <h3>Easy Booking</h3>
+
+                <p>
+                    Book your preferred room quickly with a simple
+                    and user-friendly booking process.
+                </p>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="feature-card">
+
+                <i class="fa-solid fa-headset"></i>
+
+                <h3>24/7 Support</h3>
+
+                <p>
+                    Our support team is available to help users and
+                    property owners whenever needed.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Popular Cities -->
+        <!-- ==========================================
+     POPULAR CITIES SECTION
+========================================== -->
+
+<section class="cities">
+
+    <div class="container">
+
+        <h2>Popular Cities</h2>
+
+        <div class="city-container">
+
+            <!-- City 1 -->
+
+            <div class="city-card">
+
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=800"
+                    alt="Hyderabad">
+
+                <div class="city-content">
+
+                    <h3>Hyderabad</h3>
+
+                    <p>120+ Verified Properties</p>
+
+                </div>
+
+            </div>
+
+            <!-- City 2 -->
+
+            <div class="city-card">
+
+                <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=800"
+                    alt="Bengaluru">
+
+                <div class="city-content">
+
+                    <h3>Bengaluru</h3>
+
+                    <p>95+ Verified Properties</p>
+
+                </div>
+
+            </div>
+
+            <!-- City 3 -->
+
+            <div class="city-card">
+
+                <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800"
+                    alt="Chennai">
+
+                <div class="city-content">
+
+                    <h3>Chennai</h3>
+
+                    <p>80+ Verified Properties</p>
+
+                </div>
+
+            </div>
+
+            <!-- City 4 -->
+
+            <div class="city-card">
+
+                <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=800"
+                    alt="Pune">
+
+                <div class="city-content">
+
+                    <h3>Pune</h3>
+
+                    <p>70+ Verified Properties</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Testimonials -->
+        <!-- ==========================================
+     TESTIMONIALS SECTION
+========================================== -->
+
+<section class="testimonials">
+
+    <div class="container">
+
+        <h2>What Our Users Say</h2>
+
+        <div class="testimonial-container">
+
+            <!-- Testimonial 1 -->
+
+            <div class="testimonial-card">
+
+                <img src="https://randomuser.me/api/portraits/women/44.jpg"
+                    alt="Priya">
+
+                <h3>Priya Sharma</h3>
+
+                <span>Student</span>
+
+                <p>
+                    "The platform made it easy to find a safe and affordable
+                    shared room. The verified listings gave me confidence."
+                </p>
+
+            </div>
+
+            <!-- Testimonial 2 -->
+
+            <div class="testimonial-card">
+
+                <img src="https://randomuser.me/api/portraits/men/32.jpg"
+                    alt="Rahul">
+
+                <h3>Rahul Verma</h3>
+
+                <span>Software Engineer</span>
+
+                <p>
+                    "I found a compatible roommate within a few days.
+                    The search filters are very useful and easy to use."
+                </p>
+
+            </div>
+
+            <!-- Testimonial 3 -->
+
+            <div class="testimonial-card">
+
+                <img src="https://randomuser.me/api/portraits/women/68.jpg"
+                    alt="Sneha">
+
+                <h3>Sneha Reddy</h3>
+
+                <span>Working Professional</span>
+
+                <p>
+                    "Excellent experience! The booking process was simple,
+                    and the property details were accurate and helpful."
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- ===========================
+         FOOTER
+    ============================ -->
+   <!-- ==========================================
+     FOOTER SECTION
+========================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-container">
+
+            <!-- Company Information -->
+
+            <div class="footer-box">
+
+                <h2>CoLiving</h2>
+
+                <p>
+
+                    CoLiving helps students and working professionals
+                    find safe, affordable, and verified shared
+                    accommodations across multiple cities.
+
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="footer-box">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li><a href="index.html">Home</a></li>
+
+                    <li><a href="properties.html">Properties</a></li>
+
+                    <li><a href="roommate.html">Roommates</a></li>
+
+                    <li><a href="about.html">About Us</a></li>
+
+                    <li><a href="contact.html">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact Information -->
+
+            <div class="footer-box">
+
+                <h3>Contact Us</h3>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Hyderabad, Telangana
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 98765 43210
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@coliving.com
+
+                </p>
+
+            </div>
+
+            <!-- Social Media -->
+
+            <div class="footer-box">
+
+                <h3>Follow Us</h3>
+
+                <div class="social-icons">
+
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="copyright">
+
+            <p>
+
+                © 2026 CoLiving Space Platform. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>

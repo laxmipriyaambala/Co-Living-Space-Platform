@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Profile | CoLiving</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- Common CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <!-- Profile CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/profile.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         NAVIGATION BAR
+    =========================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>CoLiving</span>
+
+            </div>
+
+
+            <!-- Navigation Links -->
+
+            <ul class="nav-menu">
+
+                <li>
+
+                    <a href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="properties.html">
+
+                        Properties
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="roommate.html">
+
+                        Roommates
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="profile.html" class="active">
+
+                        My Profile
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <!-- Navigation Buttons -->
+
+            <div class="nav-buttons">
+
+                <a
+                    href="login.html"
+                    class="login-btn"
+                >
+
+                    Login
+
+                </a>
+
+
+                <a
+                    href="register.html"
+                    class="register-btn"
+                >
+
+                    Register
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         PROFILE PAGE
+    =========================================== -->
+
+    <main class="profile-page">
+
+        <div class="container">
+
+
+            <!-- ======================================
+                 PAGE HEADING
+            ======================================= -->
+
+            <div class="page-heading">
+
+                <div>
+
+                    <span class="heading-tag">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        My Account
+
+                    </span>
+
+                    <h1>
+
+                        My Profile
+
+                    </h1>
+
+                    <p>
+
+                        Manage your personal information and
+                        roommate preferences.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 PROFILE LAYOUT
+            ======================================= -->
+
+            <div class="profile-layout">
+
+
+                <!-- ==================================
+                     LEFT PROFILE CARD
+                =================================== -->
+
+                <aside class="profile-sidebar">
+
+
+                    <div class="profile-card">
+
+
+                        <!-- Profile Image -->
+
+                        <div class="profile-avatar">
+
+                            <img
+                                src="https://i.pravatar.cc/300?img=49"
+                                alt="User Profile"
+                            >
+
+                            <button
+                                class="avatar-edit"
+                                id="avatarEdit"
+                                title="Change profile picture"
+                            >
+
+                                <i class="fa-solid fa-camera"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <h2 id="profileName">
+
+                            Priya Kumar
+
+                        </h2>
+
+
+                        <p class="profile-role">
+
+                            Student
+
+                        </p>
+
+
+                        <div class="verification-status">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Verified Profile
+
+                        </div>
+
+
+                        <!-- Profile Completion -->
+
+                        <div class="completion-box">
+
+                            <div class="completion-header">
+
+                                <span>
+
+                                    Profile Completion
+
+                                </span>
+
+                                <strong id="completionPercentage">
+
+                                    85%
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="completion-bar">
+
+                                <div
+                                    class="completion-progress"
+                                    id="completionProgress"
+                                    style="width: 85%;"
+                                ></div>
+
+                            </div>
+
+
+                            <p>
+
+                                Complete your profile to get
+                                better roommate matches.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Sidebar Menu -->
+
+                    <div class="profile-menu">
+
+                        <button
+                            class="profile-menu-item active"
+                            data-section="personal"
+                        >
+
+                            <i class="fa-solid fa-user"></i>
+
+                            Personal Information
+
+                        </button>
+
+
+                        <button
+                            class="profile-menu-item"
+                            data-section="preferences"
+                        >
+
+                            <i class="fa-solid fa-sliders"></i>
+
+                            Lifestyle Preferences
+
+                        </button>
+
+
+                        <button
+                            class="profile-menu-item"
+                            data-section="interests"
+                        >
+
+                            <i class="fa-solid fa-heart"></i>
+
+                            Interests
+
+                        </button>
+
+
+                        <button
+                            class="profile-menu-item"
+                            data-section="security"
+                        >
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Account Security
+
+                        </button>
+
+                    </div>
+
+                </aside>
+
+
+
+                <!-- ==================================
+                     RIGHT PROFILE CONTENT
+                =================================== -->
+
+                <section class="profile-content">
+
+
+                    <!-- ==================================
+                         PERSONAL INFORMATION
+                    =================================== -->
+
+                    <div
+                        class="profile-section active"
+                        id="personal"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+
+                                    Personal Information
+
+                                </h2>
+
+                                <p>
+
+                                    Update your basic profile details.
+
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                class="edit-section-btn"
+                                id="editPersonalBtn"
+                            >
+
+                                <i class="fa-solid fa-pen"></i>
+
+                                Edit
+
+                            </button>
+
+                        </div>
+
+
+                        <form
+                            class="profile-form"
+                            id="personalForm"
+                        >
+
+
+                            <div class="form-row">
+
+
+                                <!-- Full Name -->
+
+                                <div class="form-group">
+
+                                    <label for="fullName">
+
+                                        Full Name
+
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="fullName"
+                                        value="Priya Kumar"
+                                        disabled
+                                    >
+
+                                </div>
+
+
+                                <!-- Email -->
+
+                                <div class="form-group">
+
+                                    <label for="email">
+
+                                        Email Address
+
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        value="priya@example.com"
+                                        disabled
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-row">
+
+
+                                <!-- Phone -->
+
+                                <div class="form-group">
+
+                                    <label for="phone">
+
+                                        Phone Number
+
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        value="+91 98765 43210"
+                                        disabled
+                                    >
+
+                                </div>
+
+
+                                <!-- Occupation -->
+
+                                <div class="form-group">
+
+                                    <label for="occupation">
+
+                                        Occupation
+
+                                    </label>
+
+                                    <select
+                                        id="occupation"
+                                        disabled
+                                    >
+
+                                        <option selected>
+
+                                            Student
+
+                                        </option>
+
+                                        <option>
+
+                                            Working Professional
+
+                                        </option>
+
+                                        <option>
+
+                                            Freelancer
+
+                                        </option>
+
+                                        <option>
+
+                                            Other
+
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- City -->
+
+                            <div class="form-group">
+
+                                <label for="city">
+
+                                    Current City
+
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="city"
+                                    value="Hyderabad"
+                                    disabled
+                                >
+
+                            </div>
+
+
+                            <!-- Bio -->
+
+                            <div class="form-group">
+
+                                <label for="bio">
+
+                                    About Me
+
+                                </label>
+
+                                <textarea
+                                    id="bio"
+                                    rows="4"
+                                    disabled
+                                >I'm a student looking for a comfortable and friendly shared living space.</textarea>
+
+                            </div>
+
+
+                            <!-- Form Buttons -->
+
+                            <div
+                                class="form-actions"
+                                id="personalActions"
+                            >
+
+                                <button
+                                    type="button"
+                                    class="cancel-btn"
+                                    id="cancelPersonalBtn"
+                                >
+
+                                    Cancel
+
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="save-btn"
+                                    id="savePersonalBtn"
+                                >
+
+                                    <i class="fa-solid fa-check"></i>
+
+                                    Save Changes
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+
+                    <!-- ==================================
+                         LIFESTYLE PREFERENCES
+                    =================================== -->
+
+                    <div
+                        class="profile-section"
+                        id="preferences"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+
+                                    Lifestyle Preferences
+
+                                </h2>
+
+                                <p>
+
+                                    Help us find roommates who
+                                    match your lifestyle.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="preference-form">
+
+
+                            <!-- Budget -->
+
+                            <div class="form-group">
+
+                                <label for="profileBudget">
+
+                                    Monthly Budget
+
+                                </label>
+
+                                <select id="profileBudget">
+
+                                    <option>
+
+                                        Up to ₹5,000
+
+                                    </option>
+
+                                    <option selected>
+
+                                        ₹5,000 - ₹10,000
+
+                                    </option>
+
+                                    <option>
+
+                                        ₹10,000 - ₹15,000
+
+                                    </option>
+
+                                    <option>
+
+                                        Above ₹15,000
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Location -->
+
+                            <div class="form-group">
+
+                                <label for="profileLocation">
+
+                                    Preferred Location
+
+                                </label>
+
+                                <select id="profileLocation">
+
+                                    <option selected>
+
+                                        Hyderabad
+
+                                    </option>
+
+                                    <option>
+
+                                        Bengaluru
+
+                                    </option>
+
+                                    <option>
+
+                                        Chennai
+
+                                    </option>
+
+                                    <option>
+
+                                        Pune
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Room Type -->
+
+                            <div class="form-group">
+
+                                <label for="profileRoom">
+
+                                    Room Preference
+
+                                </label>
+
+                                <select id="profileRoom">
+
+                                    <option selected>
+
+                                        Shared Room
+
+                                    </option>
+
+                                    <option>
+
+                                        Private Room
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Lifestyle -->
+
+                            <div class="form-group">
+
+                                <label for="profileLifestyle">
+
+                                    Lifestyle
+
+                                </label>
+
+                                <select id="profileLifestyle">
+
+                                    <option selected>
+
+                                        Quiet & Peaceful
+
+                                    </option>
+
+                                    <option>
+
+                                        Social & Friendly
+
+                                    </option>
+
+                                    <option>
+
+                                        Balanced
+
+                                    </option>
+
+                                    <option>
+
+                                        Fitness Focused
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Food Preference -->
+
+                            <div class="form-group">
+
+                                <label for="foodPreference">
+
+                                    Food Preference
+
+                                </label>
+
+                                <select id="foodPreference">
+
+                                    <option selected>
+
+                                        Vegetarian
+
+                                    </option>
+
+                                    <option>
+
+                                        Non-Vegetarian
+
+                                    </option>
+
+                                    <option>
+
+                                        Both
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Sleep Schedule -->
+
+                            <div class="form-group">
+
+                                <label for="sleepSchedule">
+
+                                    Sleep Schedule
+
+                                </label>
+
+                                <select id="sleepSchedule">
+
+                                    <option selected>
+
+                                        Regular
+
+                                    </option>
+
+                                    <option>
+
+                                        Early Sleeper
+
+                                    </option>
+
+                                    <option>
+
+                                        Night Owl
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <button
+                            class="save-preferences-btn"
+                            id="savePreferencesBtn"
+                        >
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Save Preferences
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- ==================================
+                         INTERESTS
+                    =================================== -->
+
+                    <div
+                        class="profile-section"
+                        id="interests"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+
+                                    My Interests
+
+                                </h2>
+
+                                <p>
+
+                                    Select interests to improve
+                                    your roommate recommendations.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="interest-selection">
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Music"
+                                    checked
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-music"></i>
+
+                                    Music
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Travel"
+                                    checked
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-plane"></i>
+
+                                    Travel
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Reading"
+                                    checked
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-book"></i>
+
+                                    Reading
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Cooking"
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-utensils"></i>
+
+                                    Cooking
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Fitness"
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-dumbbell"></i>
+
+                                    Fitness
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Movies"
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-film"></i>
+
+                                    Movies
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Gaming"
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-gamepad"></i>
+
+                                    Gaming
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Photography"
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-camera"></i>
+
+                                    Photography
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Technology"
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-laptop"></i>
+
+                                    Technology
+
+                                </span>
+
+                            </label>
+
+
+                            <label class="interest-option">
+
+                                <input
+                                    type="checkbox"
+                                    value="Art"
+                                >
+
+                                <span>
+
+                                    <i class="fa-solid fa-palette"></i>
+
+                                    Art
+
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <button
+                            class="save-preferences-btn"
+                            id="saveInterestsBtn"
+                        >
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Save Interests
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- ==================================
+                         SECURITY
+                    =================================== -->
+
+                    <div
+                        class="profile-section"
+                        id="security"
+                    >
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+
+                                    Account Security
+
+                                </h2>
+
+                                <p>
+
+                                    Manage your account security
+                                    settings.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="security-card">
+
+                            <div class="security-item">
+
+                                <div class="security-icon">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Password</h3>
+
+                                    <p>
+
+                                        Your password is protected.
+
+                                    </p>
+
+                                </div>
+
+                                <button
+                                    class="security-btn"
+                                    id="changePasswordBtn"
+                                >
+
+                                    Change
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="security-item">
+
+                                <div class="security-icon">
+
+                                    <i class="fa-solid fa-envelope"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Email Verification</h3>
+
+                                    <p>
+
+                                        Your email is verified.
+
+                                    </p>
+
+                                </div>
+
+                                <span class="security-status">
+
+                                    Verified
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="security-item">
+
+                                <div class="security-icon">
+
+                                    <i class="fa-solid fa-shield-halved"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>Profile Verification</h3>
+
+                                    <p>
+
+                                        Your profile has been verified.
+
+                                    </p>
+
+                                </div>
+
+                                <span class="security-status">
+
+                                    Verified
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-container">
+
+
+                <div class="footer-box">
+
+                    <h2>CoLiving</h2>
+
+                    <p>
+
+                        Find safe, affordable, and verified shared
+                        accommodations with compatible roommates.
+
+                    </p>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li>
+
+                            <a href="index.html">
+
+                                Home
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="properties.html">
+
+                                Properties
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="roommate.html">
+
+                                Roommates
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Contact</h3>
+
+                    <p>
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        support@coliving.com
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        +91 98765 43210
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="copyright">
+
+                <p>
+
+                    © 2026 CoLiving Space Platform.
+                    All Rights Reserved.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Profile JavaScript -->
+
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

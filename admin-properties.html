@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CoLive Admin Properties - Manage all properties listed on the platform."
+    >
+
+    <title>Admin Properties | CoLive</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <!-- Admin Properties CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/admin-properties.css"
+    >
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-house"></i>
+                CoLive
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="admin.html">
+                    Dashboard
+                </a>
+
+                <a
+                    href="admin-properties.html"
+                    class="active"
+                >
+                    Properties
+                </a>
+
+                <a href="admin-users.html">
+                    Users
+                </a>
+
+                <a href="admin-reports.html">
+                    Reports
+                </a>
+
+            </nav>
+
+            <a
+                href="../index.html"
+                class="logout-btn"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         PAGE BANNER
+    ========================================== -->
+
+    <section class="admin-properties-banner">
+
+        <div class="banner-content">
+
+            <span class="banner-label">
+                ADMIN PANEL
+            </span>
+
+            <h1>
+                Property Management
+            </h1>
+
+            <p>
+                Review, monitor and manage all properties
+                listed on the CoLive platform.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="admin-properties-section">
+
+        <div class="admin-properties-container">
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+                    <h2>
+                        All Properties
+                    </h2>
+
+                    <p>
+                        Manage properties submitted by owners.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="refresh-btn"
+                    id="refreshProperties"
+                >
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 STATISTICS
+            ========================================== -->
+
+            <div class="property-statistics">
+
+                <div class="property-stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Properties</span>
+
+                        <strong id="totalProperties">
+                            6
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="property-stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Approved</span>
+
+                        <strong id="approvedProperties">
+                            4
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="property-stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <span>Pending</span>
+
+                        <strong id="pendingProperties">
+                            1
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="property-stat-card">
+
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+
+                    <div>
+                        <span>Rejected</span>
+
+                        <strong id="rejectedProperties">
+                            1
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 FILTER BAR
+            ========================================== -->
+
+            <div class="property-filter-bar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="propertySearch"
+                        placeholder="Search property or owner..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="approved">
+                        Approved
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="rejected">
+                        Rejected
+                    </option>
+
+                </select>
+
+
+                <select id="locationFilter">
+
+                    <option value="all">
+                        All Locations
+                    </option>
+
+                    <option value="Visakhapatnam">
+                        Visakhapatnam
+                    </option>
+
+                    <option value="Hyderabad">
+                        Hyderabad
+                    </option>
+
+                    <option value="Bangalore">
+                        Bangalore
+                    </option>
+
+                    <option value="Chennai">
+                        Chennai
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    id="clearFilters"
+                    class="clear-filter-btn"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 PROPERTY GRID
+            ========================================== -->
+
+            <div
+                class="admin-property-grid"
+                id="adminPropertyList"
+            >
+
+                <!-- PROPERTY 1 -->
+
+                <article
+                    class="admin-property-card"
+                    data-status="approved"
+                    data-location="Visakhapatnam"
+                    data-owner="Rahul Kumar"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+                            alt="Sunrise Shared Apartment"
+                        >
+
+                        <span class="status-badge approved">
+                            Approved
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h3>
+                            Sunrise Shared Apartment
+                        </h3>
+
+                        <p class="location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Visakhapatnam
+                        </p>
+
+                        <p class="owner">
+                            <i class="fa-solid fa-user"></i>
+                            Owner: Rahul Kumar
+                        </p>
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                3 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                6 Capacity
+                            </span>
+
+                        </div>
+
+                        <div class="property-price">
+                            ₹8,500
+                            <small>/month</small>
+                        </div>
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Sunrise Shared Apartment"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-property="Sunrise Shared Apartment"
+                            >
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-property="Sunrise Shared Apartment"
+                            >
+                                Reject
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 2 -->
+
+                <article
+                    class="admin-property-card"
+                    data-status="approved"
+                    data-location="Hyderabad"
+                    data-owner="Priya Sharma"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80"
+                            alt="Urban CoLiving Space"
+                        >
+
+                        <span class="status-badge approved">
+                            Approved
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h3>
+                            Urban CoLiving Space
+                        </h3>
+
+                        <p class="location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Hyderabad
+                        </p>
+
+                        <p class="owner">
+                            <i class="fa-solid fa-user"></i>
+                            Owner: Priya Sharma
+                        </p>
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                4 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                8 Capacity
+                            </span>
+
+                        </div>
+
+                        <div class="property-price">
+                            ₹10,000
+                            <small>/month</small>
+                        </div>
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Urban CoLiving Space"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-property="Urban CoLiving Space"
+                            >
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-property="Urban CoLiving Space"
+                            >
+                                Reject
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 3 -->
+
+                <article
+                    class="admin-property-card"
+                    data-status="approved"
+                    data-location="Bangalore"
+                    data-owner="Arjun Reddy"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80"
+                            alt="Green View Rooms"
+                        >
+
+                        <span class="status-badge approved">
+                            Approved
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h3>
+                            Green View Rooms
+                        </h3>
+
+                        <p class="location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bangalore
+                        </p>
+
+                        <p class="owner">
+                            <i class="fa-solid fa-user"></i>
+                            Owner: Arjun Reddy
+                        </p>
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                2 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                4 Capacity
+                            </span>
+
+                        </div>
+
+                        <div class="property-price">
+                            ₹7,500
+                            <small>/month</small>
+                        </div>
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Green View Rooms"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-property="Green View Rooms"
+                            >
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-property="Green View Rooms"
+                            >
+                                Reject
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 4 -->
+
+                <article
+                    class="admin-property-card"
+                    data-status="pending"
+                    data-location="Chennai"
+                    data-owner="Sneha Rao"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                            alt="City Nest Rooms"
+                        >
+
+                        <span class="status-badge pending">
+                            Pending
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h3>
+                            City Nest Rooms
+                        </h3>
+
+                        <p class="location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Chennai
+                        </p>
+
+                        <p class="owner">
+                            <i class="fa-solid fa-user"></i>
+                            Owner: Sneha Rao
+                        </p>
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                3 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                6 Capacity
+                            </span>
+
+                        </div>
+
+                        <div class="property-price">
+                            ₹9,000
+                            <small>/month</small>
+                        </div>
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="City Nest Rooms"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-property="City Nest Rooms"
+                            >
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-property="City Nest Rooms"
+                            >
+                                Reject
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 5 -->
+
+                <article
+                    class="admin-property-card"
+                    data-status="approved"
+                    data-location="Visakhapatnam"
+                    data-owner="Kiran Das"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                            alt="Ocean View Living"
+                        >
+
+                        <span class="status-badge approved">
+                            Approved
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h3>
+                            Ocean View Living
+                        </h3>
+
+                        <p class="location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Visakhapatnam
+                        </p>
+
+                        <p class="owner">
+                            <i class="fa-solid fa-user"></i>
+                            Owner: Kiran Das
+                        </p>
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                2 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                4 Capacity
+                            </span>
+
+                        </div>
+
+                        <div class="property-price">
+                            ₹8,000
+                            <small>/month</small>
+                        </div>
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Ocean View Living"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-property="Ocean View Living"
+                            >
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-property="Ocean View Living"
+                            >
+                                Reject
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- PROPERTY 6 -->
+
+                <article
+                    class="admin-property-card"
+                    data-status="rejected"
+                    data-location="Hyderabad"
+                    data-owner="Vikram Singh"
+                >
+
+                    <div class="property-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80"
+                            alt="Metro Shared Rooms"
+                        >
+
+                        <span class="status-badge rejected">
+                            Rejected
+                        </span>
+
+                    </div>
+
+                    <div class="property-info">
+
+                        <h3>
+                            Metro Shared Rooms
+                        </h3>
+
+                        <p class="location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Hyderabad
+                        </p>
+
+                        <p class="owner">
+                            <i class="fa-solid fa-user"></i>
+                            Owner: Vikram Singh
+                        </p>
+
+                        <div class="property-details">
+
+                            <span>
+                                <i class="fa-solid fa-bed"></i>
+                                3 Rooms
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-users"></i>
+                                6 Capacity
+                            </span>
+
+                        </div>
+
+                        <div class="property-price">
+                            ₹9,500
+                            <small>/month</small>
+                        </div>
+
+                        <div class="property-actions">
+
+                            <button
+                                type="button"
+                                class="view-btn"
+                                data-property="Metro Shared Rooms"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View
+                            </button>
+
+                            <button
+                                type="button"
+                                class="approve-btn"
+                                data-property="Metro Shared Rooms"
+                            >
+                                Approve
+                            </button>
+
+                            <button
+                                type="button"
+                                class="reject-btn"
+                                data-property="Metro Shared Rooms"
+                            >
+                                Reject
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- ==========================================
+                 NO RESULTS
+            ========================================== -->
+
+            <div
+                class="no-results"
+                id="noResults"
+            >
+
+                <i class="fa-solid fa-house-circle-exclamation"></i>
+
+                <h3>
+                    No Properties Found
+                </h3>
+
+                <p>
+                    Try changing your search or filter options.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================
+         PROPERTY DETAILS MODAL
+    ========================================== -->
+
+    <div
+        class="property-modal"
+        id="propertyModal"
+    >
+
+        <div class="property-modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="modal-label">
+                        PROPERTY DETAILS
+                    </span>
+
+                    <h2 id="modalPropertyName">
+                        Property Details
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closePropertyModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <div id="modalPropertyDetails"></div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelPropertyBtn"
+                >
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>
+                    <i class="fa-solid fa-house"></i>
+                    CoLive
+                </h3>
+
+                <p>
+                    Find shared living spaces and compatible
+                    roommates with ease.
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a href="properties.html">
+                    Properties
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 CoLive. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="../js/admin-properties.js"></script>
+
+</body>
+
+</html>

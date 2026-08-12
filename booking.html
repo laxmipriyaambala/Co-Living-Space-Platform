@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Bookings | CoLiving</title>
+
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <!-- Common CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <!-- Booking CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/booking.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         NAVIGATION
+    =========================================== -->
+
+    <header>
+
+        <nav class="navbar">
+
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span>CoLiving</span>
+
+            </div>
+
+
+            <!-- Navigation Links -->
+
+            <ul class="nav-menu">
+
+                <li>
+
+                    <a href="index.html">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="properties.html">
+
+                        Properties
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="roommate.html">
+
+                        Roommates
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="booking.html" class="active">
+
+                        My Bookings
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="profile.html">
+
+                        Profile
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <!-- Navigation Buttons -->
+
+            <div class="nav-buttons">
+
+                <a
+                    href="login.html"
+                    class="login-btn"
+                >
+
+                    Login
+
+                </a>
+
+
+                <a
+                    href="register.html"
+                    class="register-btn"
+                >
+
+                    Register
+
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         BOOKING PAGE
+    =========================================== -->
+
+    <main class="booking-page">
+
+        <div class="container">
+
+
+            <!-- ======================================
+                 PAGE HEADING
+            ======================================= -->
+
+            <div class="booking-heading">
+
+                <span class="heading-tag">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Accommodation
+
+                </span>
+
+
+                <h1>
+
+                    My Bookings
+
+                </h1>
+
+
+                <p>
+
+                    Track your accommodation requests,
+                    booking status, and move-in details.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 BOOKING SUMMARY
+            ======================================= -->
+
+            <div class="booking-summary">
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon blue">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Total Bookings</span>
+
+                        <strong id="totalBookings">3</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon orange">
+
+                        <i class="fa-solid fa-clock"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Pending</span>
+
+                        <strong id="pendingBookings">1</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon green">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Confirmed</span>
+
+                        <strong id="confirmedBookings">1</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-icon red">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Cancelled</span>
+
+                        <strong id="cancelledBookings">1</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 BOOKING FILTER
+            ======================================= -->
+
+            <div class="booking-filter">
+
+                <button
+                    class="booking-filter-btn active"
+                    data-filter="all"
+                >
+
+                    All
+
+                </button>
+
+
+                <button
+                    class="booking-filter-btn"
+                    data-filter="pending"
+                >
+
+                    Pending
+
+                </button>
+
+
+                <button
+                    class="booking-filter-btn"
+                    data-filter="confirmed"
+                >
+
+                    Confirmed
+
+                </button>
+
+
+                <button
+                    class="booking-filter-btn"
+                    data-filter="cancelled"
+                >
+
+                    Cancelled
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 BOOKING LIST
+            ======================================= -->
+
+            <div
+                class="booking-list"
+                id="bookingList"
+            >
+
+
+                <!-- ==================================
+                     BOOKING 1
+                =================================== -->
+
+                <div
+                    class="booking-card"
+                    data-status="confirmed"
+                >
+
+
+                    <!-- Property Image -->
+
+                    <div class="booking-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=700&q=80"
+                            alt="Modern shared apartment"
+                        >
+
+
+                        <span class="status-badge confirmed">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Confirmed
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- Booking Details -->
+
+                    <div class="booking-details">
+
+                        <div class="booking-title-row">
+
+                            <div>
+
+                                <h2>
+
+                                    Urban Nest Co-Living
+
+                                </h2>
+
+                                <p>
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                    Gachibowli, Hyderabad
+
+                                </p>
+
+                            </div>
+
+
+                            <span class="booking-id">
+
+                                #CL1001
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-info-grid">
+
+
+                            <div>
+
+                                <span>Room Type</span>
+
+                                <strong>
+
+                                    Private Room
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Monthly Rent</span>
+
+                                <strong>
+
+                                    ₹9,500
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Move-in Date</span>
+
+                                <strong>
+
+                                    20 Aug 2026
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Deposit</span>
+
+                                <strong>
+
+                                    ₹15,000
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                class="view-booking-btn"
+                                data-booking="Urban Nest Co-Living"
+                            >
+
+                                <i class="fa-solid fa-eye"></i>
+
+                                View Details
+
+                            </button>
+
+
+                            <button
+                                class="cancel-booking-btn"
+                                data-booking="Urban Nest Co-Living"
+                            >
+
+                                Cancel Booking
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     BOOKING 2
+                =================================== -->
+
+                <div
+                    class="booking-card"
+                    data-status="pending"
+                >
+
+
+                    <div class="booking-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80"
+                            alt="Shared apartment room"
+                        >
+
+
+                        <span class="status-badge pending">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Pending
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="booking-details">
+
+                        <div class="booking-title-row">
+
+                            <div>
+
+                                <h2>
+
+                                    Green View Residence
+
+                                </h2>
+
+                                <p>
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                    Madhapur, Hyderabad
+
+                                </p>
+
+                            </div>
+
+
+                            <span class="booking-id">
+
+                                #CL1002
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-info-grid">
+
+                            <div>
+
+                                <span>Room Type</span>
+
+                                <strong>
+
+                                    Shared Room
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Monthly Rent</span>
+
+                                <strong>
+
+                                    ₹7,000
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Move-in Date</span>
+
+                                <strong>
+
+                                    01 Sep 2026
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Deposit</span>
+
+                                <strong>
+
+                                    ₹10,000
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                class="view-booking-btn"
+                                data-booking="Green View Residence"
+                            >
+
+                                <i class="fa-solid fa-eye"></i>
+
+                                View Details
+
+                            </button>
+
+
+                            <button
+                                class="cancel-booking-btn"
+                                data-booking="Green View Residence"
+                            >
+
+                                Cancel Request
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     BOOKING 3
+                =================================== -->
+
+                <div
+                    class="booking-card"
+                    data-status="cancelled"
+                >
+
+
+                    <div class="booking-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=700&q=80"
+                            alt="Apartment interior"
+                        >
+
+
+                        <span class="status-badge cancelled">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                            Cancelled
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="booking-details">
+
+                        <div class="booking-title-row">
+
+                            <div>
+
+                                <h2>
+
+                                    Lake View Living
+
+                                </h2>
+
+                                <p>
+
+                                    <i class="fa-solid fa-location-dot"></i>
+
+                                    Kondapur, Hyderabad
+
+                                </p>
+
+                            </div>
+
+
+                            <span class="booking-id">
+
+                                #CL1003
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="booking-info-grid">
+
+                            <div>
+
+                                <span>Room Type</span>
+
+                                <strong>
+
+                                    Shared Room
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Monthly Rent</span>
+
+                                <strong>
+
+                                    ₹6,500
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Move-in Date</span>
+
+                                <strong>
+
+                                    15 Aug 2026
+
+                                </strong>
+
+                            </div>
+
+
+                            <div>
+
+                                <span>Deposit</span>
+
+                                <strong>
+
+                                    ₹8,000
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="booking-actions">
+
+                            <button
+                                class="view-booking-btn"
+                                data-booking="Lake View Living"
+                            >
+
+                                <i class="fa-solid fa-eye"></i>
+
+                                View Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 NO BOOKINGS
+            ======================================= -->
+
+            <div
+                class="no-bookings"
+                id="noBookings"
+            >
+
+                <i class="fa-solid fa-calendar-xmark"></i>
+
+                <h2>
+
+                    No Bookings Found
+
+                </h2>
+
+                <p>
+
+                    You don't have any bookings in this category.
+
+                </p>
+
+
+                <a
+                    href="properties.html"
+                    class="browse-properties-btn"
+                >
+
+                    Browse Properties
+
+                </a>
+
+            </div>
+
+
+
+            <!-- ======================================
+                 MOVE-IN CHECKLIST
+            ======================================= -->
+
+            <section class="movein-section">
+
+
+                <div class="movein-heading">
+
+                    <div>
+
+                        <span class="heading-tag">
+
+                            <i class="fa-solid fa-list-check"></i>
+
+                            Move-in
+
+                        </span>
+
+
+                        <h2>
+
+                            Move-in Checklist
+
+                        </h2>
+
+
+                        <p>
+
+                            Prepare everything you need before
+                            moving into your new place.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="checklist">
+
+
+                    <label class="checklist-item">
+
+                        <input
+                            type="checkbox"
+                            class="movein-checkbox"
+                        >
+
+                        <span class="custom-checkbox">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </span>
+
+                        <span class="checklist-text">
+
+                            Carry your identity proof
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="checklist-item">
+
+                        <input
+                            type="checkbox"
+                            class="movein-checkbox"
+                        >
+
+                        <span class="custom-checkbox">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </span>
+
+                        <span class="checklist-text">
+
+                            Confirm move-in date with owner
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="checklist-item">
+
+                        <input
+                            type="checkbox"
+                            class="movein-checkbox"
+                        >
+
+                        <span class="custom-checkbox">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </span>
+
+                        <span class="checklist-text">
+
+                            Review property rules
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="checklist-item">
+
+                        <input
+                            type="checkbox"
+                            class="movein-checkbox"
+                        >
+
+                        <span class="custom-checkbox">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </span>
+
+                        <span class="checklist-text">
+
+                            Check room and amenities
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="checklist-item">
+
+                        <input
+                            type="checkbox"
+                            class="movein-checkbox"
+                        >
+
+                        <span class="custom-checkbox">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </span>
+
+                        <span class="checklist-text">
+
+                            Save emergency contact details
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-container">
+
+
+                <div class="footer-box">
+
+                    <h2>CoLiving</h2>
+
+                    <p>
+
+                        Find safe, affordable, and verified shared
+                        accommodations with compatible roommates.
+
+                    </p>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li>
+
+                            <a href="index.html">
+
+                                Home
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="properties.html">
+
+                                Properties
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="roommate.html">
+
+                                Roommates
+
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="profile.html">
+
+                                Profile
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer-box">
+
+                    <h3>Contact</h3>
+
+                    <p>
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        support@coliving.com
+
+                    </p>
+
+                    <p>
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        +91 98765 43210
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="copyright">
+
+                <p>
+
+                    © 2026 CoLiving Space Platform.
+                    All Rights Reserved.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Booking JavaScript -->
+
+    <script src="js/booking.js"></script>
+
+</body>
+
+</html>

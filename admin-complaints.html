@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="CoLive Admin Complaints - Manage and resolve user complaints."
+    >
+
+    <title>Complaints | CoLive Admin</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <!-- Admin Complaints CSS -->
+    <link
+        rel="stylesheet"
+        href="../css/admin-complaints.css"
+    >
+</head>
+
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-house"></i>
+                CoLive
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="admin.html">
+                    Dashboard
+                </a>
+
+                <a href="admin-properties.html">
+                    Properties
+                </a>
+
+                <a href="admin-users.html">
+                    Users
+                </a>
+
+                <a href="admin-complaints.html" class="active">
+                    Complaints
+                </a>
+
+            </nav>
+
+            <a
+                href="../index.html"
+                class="logout-btn"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         PAGE BANNER
+    ========================================== -->
+
+    <section class="admin-complaints-banner">
+
+        <div class="banner-content">
+
+            <span class="banner-label">
+                ADMIN PANEL
+            </span>
+
+            <h1>
+                Complaints Management
+            </h1>
+
+            <p>
+                Review, manage and resolve complaints
+                submitted by CoLive users.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="admin-complaints-section">
+
+        <div class="admin-complaints-container">
+
+
+            <!-- ==========================================
+                 PAGE HEADER
+            ========================================== -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <h2>
+                        User Complaints
+                    </h2>
+
+                    <p>
+                        Monitor complaints and update their status.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="refresh-btn"
+                    id="refreshComplaints"
+                >
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 STATISTICS
+            ========================================== -->
+
+            <div class="complaint-statistics">
+
+                <div class="complaint-stat-card">
+
+                    <div class="stat-icon total">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Complaints</span>
+                        <strong id="totalComplaints">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="complaint-stat-card">
+
+                    <div class="stat-icon pending">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <span>Pending</span>
+                        <strong id="pendingComplaints">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="complaint-stat-card">
+
+                    <div class="stat-icon progress">
+                        <i class="fa-solid fa-spinner"></i>
+                    </div>
+
+                    <div>
+                        <span>In Progress</span>
+                        <strong id="progressComplaints">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="complaint-stat-card">
+
+                    <div class="stat-icon resolved">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Resolved</span>
+                        <strong id="resolvedComplaints">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 FILTER BAR
+            ========================================== -->
+
+            <div class="complaint-filter-bar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="complaintSearch"
+                        placeholder="Search complaints..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="progress">
+                        In Progress
+                    </option>
+
+                    <option value="resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+
+                <select id="categoryFilter">
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                    <option value="maintenance">
+                        Maintenance
+                    </option>
+
+                    <option value="payment">
+                        Payment
+                    </option>
+
+                    <option value="roommate">
+                        Roommate
+                    </option>
+
+                    <option value="property">
+                        Property
+                    </option>
+
+                    <option value="safety">
+                        Safety
+                    </option>
+
+                    <option value="other">
+                        Other
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    class="clear-filter-btn"
+                    id="clearFilters"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 COMPLAINT TABLE
+            ========================================== -->
+
+            <div class="complaints-table-wrapper">
+
+                <table class="complaints-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>User</th>
+
+                            <th>Category</th>
+
+                            <th>Subject</th>
+
+                            <th>Date</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="complaintsTableBody">
+
+                        <!-- Complaint 1 -->
+
+                        <tr
+                            class="complaint-row"
+                            data-status="pending"
+                            data-category="maintenance"
+                            data-search="C001 Rahul Kumar Water leakage maintenance"
+                        >
+
+                            <td>
+                                <strong>#C001</strong>
+                            </td>
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="user-avatar">
+                                        RK
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Rahul Kumar
+                                        </strong>
+
+                                        <small>
+                                            Tenant
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <span class="category-badge maintenance">
+                                    Maintenance
+                                </span>
+                            </td>
+
+                            <td>
+                                Water leakage in room
+                            </td>
+
+                            <td>
+                                10 Aug 2026
+                            </td>
+
+                            <td>
+                                <span class="status-badge pending">
+                                    Pending
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="action-btn view-complaint"
+                                    data-id="C001"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Complaint 2 -->
+
+                        <tr
+                            class="complaint-row"
+                            data-status="progress"
+                            data-category="payment"
+                            data-search="C002 Priya Sharma Payment issue rent"
+                        >
+
+                            <td>
+                                <strong>#C002</strong>
+                            </td>
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="user-avatar">
+                                        PS
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Priya Sharma
+                                        </strong>
+
+                                        <small>
+                                            Tenant
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <span class="category-badge payment">
+                                    Payment
+                                </span>
+                            </td>
+
+                            <td>
+                                Payment not updated
+                            </td>
+
+                            <td>
+                                09 Aug 2026
+                            </td>
+
+                            <td>
+                                <span class="status-badge progress">
+                                    In Progress
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="action-btn view-complaint"
+                                    data-id="C002"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Complaint 3 -->
+
+                        <tr
+                            class="complaint-row"
+                            data-status="resolved"
+                            data-category="roommate"
+                            data-search="C003 Arjun Reddy Roommate issue noise"
+                        >
+
+                            <td>
+                                <strong>#C003</strong>
+                            </td>
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="user-avatar">
+                                        AR
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Arjun Reddy
+                                        </strong>
+
+                                        <small>
+                                            Tenant
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <span class="category-badge roommate">
+                                    Roommate
+                                </span>
+                            </td>
+
+                            <td>
+                                Roommate noise complaint
+                            </td>
+
+                            <td>
+                                08 Aug 2026
+                            </td>
+
+                            <td>
+                                <span class="status-badge resolved">
+                                    Resolved
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="action-btn view-complaint"
+                                    data-id="C003"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Complaint 4 -->
+
+                        <tr
+                            class="complaint-row"
+                            data-status="pending"
+                            data-category="property"
+                            data-search="C004 Sneha Patel Property cleanliness"
+                        >
+
+                            <td>
+                                <strong>#C004</strong>
+                            </td>
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="user-avatar">
+                                        SP
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Sneha Patel
+                                        </strong>
+
+                                        <small>
+                                            Tenant
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <span class="category-badge property">
+                                    Property
+                                </span>
+                            </td>
+
+                            <td>
+                                Property cleanliness issue
+                            </td>
+
+                            <td>
+                                07 Aug 2026
+                            </td>
+
+                            <td>
+                                <span class="status-badge pending">
+                                    Pending
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="action-btn view-complaint"
+                                    data-id="C004"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Complaint 5 -->
+
+                        <tr
+                            class="complaint-row"
+                            data-status="progress"
+                            data-category="safety"
+                            data-search="C005 Kiran Kumar Safety security issue"
+                        >
+
+                            <td>
+                                <strong>#C005</strong>
+                            </td>
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="user-avatar">
+                                        KK
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Kiran Kumar
+                                        </strong>
+
+                                        <small>
+                                            Tenant
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <span class="category-badge safety">
+                                    Safety
+                                </span>
+                            </td>
+
+                            <td>
+                                Security issue in building
+                            </td>
+
+                            <td>
+                                06 Aug 2026
+                            </td>
+
+                            <td>
+                                <span class="status-badge progress">
+                                    In Progress
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="action-btn view-complaint"
+                                    data-id="C005"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+
+                        <!-- Complaint 6 -->
+
+                        <tr
+                            class="complaint-row"
+                            data-status="resolved"
+                            data-category="other"
+                            data-search="C006 Neha Singh Other complaint"
+                        >
+
+                            <td>
+                                <strong>#C006</strong>
+                            </td>
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    <div class="user-avatar">
+                                        NS
+                                    </div>
+
+                                    <div>
+                                        <strong>
+                                            Neha Singh
+                                        </strong>
+
+                                        <small>
+                                            Tenant
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+                                <span class="category-badge other">
+                                    Other
+                                </span>
+                            </td>
+
+                            <td>
+                                General service complaint
+                            </td>
+
+                            <td>
+                                05 Aug 2026
+                            </td>
+
+                            <td>
+                                <span class="status-badge resolved">
+                                    Resolved
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="action-btn view-complaint"
+                                    data-id="C006"
+                                >
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ==========================================
+                 NO RESULTS
+            ========================================== -->
+
+            <div
+                class="no-results"
+                id="noResults"
+            >
+
+                <i class="fa-solid fa-comment-slash"></i>
+
+                <h3>
+                    No Complaints Found
+                </h3>
+
+                <p>
+                    Try changing your search or filter options.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==========================================
+         COMPLAINT DETAILS MODAL
+    ========================================== -->
+
+    <div
+        class="complaint-modal"
+        id="complaintModal"
+    >
+
+        <div class="complaint-modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="modal-label">
+                        COMPLAINT DETAILS
+                    </span>
+
+                    <h2 id="modalComplaintTitle">
+                        Complaint Details
+                    </h2>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeComplaintModal"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <div
+                class="complaint-details"
+                id="complaintDetails"
+            >
+            </div>
+
+
+            <div class="modal-status-section">
+
+                <label for="complaintStatus">
+                    Update Status
+                </label>
+
+                <select id="complaintStatus">
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="progress">
+                        In Progress
+                    </option>
+
+                    <option value="resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelComplaintBtn"
+                >
+                    Close
+                </button>
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    id="saveComplaintBtn"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Update Status
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+
+                <h3>
+                    <i class="fa-solid fa-house"></i>
+                    CoLive
+                </h3>
+
+                <p>
+                    Find shared living spaces and compatible
+                    roommates with ease.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a href="properties.html">
+                    Properties
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 CoLive. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="../js/admin-complaints.js"></script>
+
+</body>
+
+</html>
