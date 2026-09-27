@@ -1,4 +1,3 @@
-```javascript
 /* ==========================================
    CONTACT PAGE JAVASCRIPT
    FRONTEND ONLY
@@ -429,9 +428,20 @@ if (contactForm) {
             }
 
 
-            console.log(
-                "Contact form submitted successfully."
-            );
+            /* save to localStorage */
+            if (window.CoLiveDB && typeof CoLiveDB.addComplaint === "function") {
+                CoLiveDB.addComplaint({
+                    name:    name,
+                    email:   email,
+                    phone:   phone,
+                    subject: subject,
+                    message: message,
+                    date:    new Date().toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric" }),
+                    status:  "open"
+                });
+            }
+
+            console.log("Contact form submitted successfully.");
 
 
             console.log({
@@ -587,4 +597,3 @@ faqItems.forEach(
 console.log(
     "CoLive Contact Page Loaded Successfully."
 );
-```

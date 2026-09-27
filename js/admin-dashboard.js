@@ -1,4 +1,3 @@
-```javascript
 /* =========================================================
    ADMIN DASHBOARD
    FRONTEND ONLY
@@ -6,6 +5,34 @@
 ========================================================= */
 
 "use strict";
+
+/* =========================================================
+   LIVE STATS FROM localStorage (CoLiveDB)
+========================================================= */
+(function loadLiveStats() {
+    if (!window.CoLiveDB) return;
+
+    var props      = CoLiveDB.getProperties ? CoLiveDB.getProperties()   : [];
+    var bookings   = CoLiveDB.getBookings   ? CoLiveDB.getBookings()     : [];
+    var users      = CoLiveDB.getUsers      ? CoLiveDB.getUsers()        : [];
+    var complaints = CoLiveDB.getComplaints ? CoLiveDB.getComplaints()   : [];
+
+    function setEl(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+    }
+
+    setEl("totalProperties",  props.length);
+    setEl("totalUsers",       users.filter(function(u){ return u.role !== "admin"; }).length);
+    setEl("totalBookings",    bookings.length);
+    setEl("totalComplaints",  complaints.length);
+    setEl("activeListings",   props.filter(function(p){ return p.status === "available"; }).length);
+    setEl("pendingBookings",  bookings.filter(function(b){ return b.status === "pending"; }).length);
+    setEl("openComplaints",   complaints.filter(function(c){ return c.status === "open"; }).length);
+    setEl("verifiedUsers",    users.filter(function(u){ return u.role === "tenant"; }).length);
+})();
+
+
 
 
 /* =========================================================
@@ -883,4 +910,3 @@ function initializeDashboard() {
 ========================================================= */
 
 initializeDashboard();
-```

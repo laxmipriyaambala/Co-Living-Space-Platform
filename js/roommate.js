@@ -286,3 +286,11 @@ connectButtons.forEach(function (button) {
 console.log(
     "Roommate Matching Page Loaded Successfully."
 );
+
+/* patched connect buttons */
+connectButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+        var n = button.dataset.name || '';
+        window.location.href = 'roommate-details.html?name=' + encodeURIComponent(n);
+    });
+});

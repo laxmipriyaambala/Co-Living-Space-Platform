@@ -1,0 +1,242 @@
+/* ==========================================
+   RESPONSIVE  —  responsive.css
+   Co-Living Space Platform
+   Universal media-query breakpoints
+========================================== */
+
+
+/* ---- Base mobile-first hidden utility ---- */
+
+.hidden-mobile { display: none !important; }
+
+@media (min-width: 768px) {
+    .hidden-mobile  { display: block !important; }
+    .hidden-desktop { display: none  !important; }
+}
+
+
+/* ==========================================
+   LARGE DESKTOP  ≥ 1200px
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .container {
+        max-width: 960px;
+    }
+
+    .properties-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==========================================
+   TABLET  ≤ 1024px
+========================================== */
+
+@media (max-width: 1024px) {
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .search-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    .admin-layout,
+    .owner-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar,
+    .owner-sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+}
+
+
+/* ==========================================
+   TABLET  ≤ 768px
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* Nav */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #fff;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 16px 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex !important;
+    }
+
+    /* Hero */
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    /* Grids */
+    .properties-grid,
+    .roommates-grid,
+    .features-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Property cards */
+    .property-card {
+        max-width: 100%;
+    }
+
+    /* Forms */
+    .login-container,
+    .register-container {
+        flex-direction: column;
+    }
+
+    .login-image,
+    .register-image {
+        display: none;
+    }
+
+    .login-form-container,
+    .register-form {
+        width: 100%;
+        padding: 24px;
+    }
+
+    /* Dashboard */
+    .admin-stats-grid,
+    .owner-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Property details */
+    .property-details-layout {
+        flex-direction: column;
+    }
+
+    .property-sidebar {
+        width: 100%;
+    }
+
+    /* Roommate cards */
+    .roommate-card {
+        max-width: 100%;
+    }
+
+    /* Contact */
+    .contact-layout {
+        flex-direction: column;
+    }
+
+    .contact-info {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE  ≤ 480px
+========================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-view {
+        width: 100%;
+        text-align: center;
+    }
+
+    .admin-stats-grid,
+    .owner-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .property-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .property-footer .btn-view {
+        width: 100%;
+    }
+
+    .roommate-actions {
+        flex-direction: column;
+    }
+
+    .demo-login-pills {
+        flex-direction: column;
+    }
+
+    .demo-pill {
+        width: 100% !important;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+}
+
+
+/* ==========================================
+   PRINT
+========================================== */
+
+@media print {
+
+    .navbar,
+    .footer,
+    .admin-sidebar,
+    .owner-sidebar,
+    .menu-toggle {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+    }
+
+}

@@ -1,4 +1,3 @@
-```javascript
 /* ==========================================
    ABOUT PAGE JAVASCRIPT
    FRONTEND ONLY
@@ -104,4 +103,3 @@ if (howItWorksLink) {
 console.log(
     "CoLive About Page Loaded Successfully."
 );
-```

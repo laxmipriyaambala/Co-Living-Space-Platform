@@ -10,65 +10,38 @@ document.addEventListener("DOMContentLoaded", function () {
        ELEMENTS
     ===================================================== */
 
-    const searchInput =
-        document.getElementById("adminPropertySearch");
-
-    const statusFilter =
-        document.getElementById("adminStatusFilter");
-
-    const locationFilter =
-        document.getElementById("adminLocationFilter");
-
-    const clearFilters =
-        document.getElementById("adminClearFilters");
-
-    const propertyList =
-        document.getElementById("adminPropertyList");
-
-    const noResults =
-        document.getElementById("adminPropertyNoResults");
-
+    const searchInput = document.getElementById("propertySearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const locationFilter = document.getElementById("locationFilter");
+    const clearFilters = document.getElementById("clearFilters");
+    const propertyList = document.getElementById("adminPropertyList");
+    const noResults = document.getElementById("noResults");
 
     /* =====================================================
        STATISTICS
     ===================================================== */
 
-    const totalProperties =
-        document.getElementById("adminTotalProperties");
-
-    const approvedProperties =
-        document.getElementById("adminApprovedProperties");
-
-    const pendingProperties =
-        document.getElementById("adminPendingProperties");
-
-    const rejectedProperties =
-        document.getElementById("adminRejectedProperties");
-
+    const totalProperties = document.getElementById("totalProperties");
+    const approvedProperties = document.getElementById("approvedProperties");
+    const pendingProperties = document.getElementById("pendingProperties");
+    const rejectedProperties = document.getElementById("rejectedProperties");
 
     /* =====================================================
        MODAL
     ===================================================== */
 
-    const modal =
-        document.getElementById("adminPropertyModal");
-
-    const modalClose =
-        document.getElementById("adminPropertyModalClose");
-
-    const modalCancel =
-        document.getElementById("adminPropertyModalCancel");
-
-    const modalDetails =
-        document.getElementById("adminModalPropertyDetails");
-
+    const modal = document.getElementById("propertyModal");
+    const modalClose = document.getElementById("closePropertyModal");
+    const modalCancel = document.getElementById("cancelPropertyBtn");
+    const modalDetails = document.getElementById("modalPropertyDetails");
 
     /* =====================================================
        REFRESH BUTTON
     ===================================================== */
 
-    const refreshButton =
-        document.getElementById("adminRefreshBtn");
+    const refreshButton = document.getElementById("refreshProperties");
+
+
 
 
     /* =====================================================

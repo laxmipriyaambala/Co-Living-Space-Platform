@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roommate Details | CoLiving Space Platform</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/roommate-details.css">
+</head>
+
+<body>
+
+    <!-- ==========================
+         HEADER
+    ========================== -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-house"></i>
+                <span>CoLiving</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="properties.html">Properties</a></li>
+                <li><a href="roommate.html" class="active">Roommates</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==========================
+         MAIN CONTENT
+    ========================== -->
+    <main class="roommate-details-section">
+        <div class="container">
+
+            <!-- Back Nav -->
+            <div class="back-nav">
+                <a href="roommate.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to All Roommates
+                </a>
+            </div>
+
+            <div class="roommate-layout">
+
+                <!-- Left Content -->
+                <div class="roommate-main">
+
+                    <!-- Profile Hero Card -->
+                    <div class="profile-hero-card">
+                        <div class="profile-avatar-wrapper">
+                            <img id="roommateAvatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"
+                                alt="Roommate Avatar" class="profile-avatar-img">
+                            <span class="profile-avatar-status" title="Active on platform"></span>
+                        </div>
+
+                        <div class="profile-hero-info">
+                            <div class="hero-tags">
+                                <span class="verified-pill">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Verified Profile
+                                </span>
+                                <span class="compatibility-badge" id="compatibilityScoreBadge">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <strong id="matchScoreVal">94%</strong> Match
+                                </span>
+                            </div>
+
+                            <h1 id="roommateName">Ananya Sharma</h1>
+
+                            <div class="profile-hero-sub">
+                                <span id="roommateOccupation"><i class="fa-solid fa-briefcase"></i> UI/UX Designer</span>
+                                <span>•</span>
+                                <span id="roommateLocation"><i class="fa-solid fa-location-dot"></i> Hyderabad</span>
+                                <span>•</span>
+                                <span id="roommateAgeGender">23 yrs, Female</span>
+                            </div>
+
+                            <div class="profile-meta-grid">
+                                <div class="meta-box">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                                    <div>
+                                        <span>Max Budget</span>
+                                        <strong id="roommateBudget">₹7,500 / mo</strong>
+                                    </div>
+                                </div>
+                                <div class="meta-box">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <div>
+                                        <span>Preference</span>
+                                        <strong id="roommateRoomPref">Shared Room</strong>
+                                    </div>
+                                </div>
+                                <div class="meta-box">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    <div>
+                                        <span>Move-in</span>
+                                        <strong>Immediate</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About Me -->
+                    <div class="detail-card">
+                        <h2><i class="fa-solid fa-user"></i> About Me</h2>
+                        <p class="bio-text" id="roommateBio">
+                            Hey there! I am a 23-year-old UX designer who loves quiet evenings, reading non-fiction, and keeping living spaces clean and peaceful. I value open communication and respect personal boundaries.
+                        </p>
+                    </div>
+
+                    <!-- Lifestyle & Habits -->
+                    <div class="detail-card">
+                        <h2><i class="fa-solid fa-leaf"></i> Lifestyle & Daily Habits</h2>
+                        <div class="habits-grid" id="habitsContainer">
+                            <div class="habit-item">
+                                <i class="fa-solid fa-sun"></i>
+                                <div>
+                                    <span>Sleep Schedule</span>
+                                    <strong id="habitSleep">Early Bird (10 PM - 6 AM)</strong>
+                                </div>
+                            </div>
+                            <div class="habit-item">
+                                <i class="fa-solid fa-broom"></i>
+                                <div>
+                                    <span>Cleanliness</span>
+                                    <strong id="habitCleanliness">Very Neat & Organized</strong>
+                                </div>
+                            </div>
+                            <div class="habit-item">
+                                <i class="fa-solid fa-utensils"></i>
+                                <div>
+                                    <span>Food Habits</span>
+                                    <strong id="habitDiet">Vegetarian</strong>
+                                </div>
+                            </div>
+                            <div class="habit-item">
+                                <i class="fa-solid fa-ban-smoking"></i>
+                                <div>
+                                    <span>Smoking</span>
+                                    <strong id="habitSmoking">Non-Smoker</strong>
+                                </div>
+                            </div>
+                            <div class="habit-item">
+                                <i class="fa-solid fa-wine-glass"></i>
+                                <div>
+                                    <span>Drinking</span>
+                                    <strong id="habitDrinking">Occasional / Social</strong>
+                                </div>
+                            </div>
+                            <div class="habit-item">
+                                <i class="fa-solid fa-paw"></i>
+                                <div>
+                                    <span>Pets</span>
+                                    <strong id="habitPets">Loves pets, but don't own any</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interests & Hobbies -->
+                    <div class="detail-card">
+                        <h2><i class="fa-solid fa-heart"></i> Interests & Hobbies</h2>
+                        <div class="interests-wrap" id="interestsContainer">
+                            <span class="interest-pill"><i class="fa-solid fa-book"></i> Reading</span>
+                            <span class="interest-pill"><i class="fa-solid fa-laptop-code"></i> UI Design</span>
+                            <span class="interest-pill"><i class="fa-solid fa-spa"></i> Yoga</span>
+                            <span class="interest-pill"><i class="fa-solid fa-mug-hot"></i> Coffee Brewing</span>
+                            <span class="interest-pill"><i class="fa-solid fa-camera"></i> Photography</span>
+                        </div>
+                    </div>
+
+                    <!-- Ideal Roommate -->
+                    <div class="detail-card">
+                        <h2><i class="fa-solid fa-handshake"></i> What I'm Looking For in a Roommate</h2>
+                        <p class="bio-text" id="lookingForText">
+                            Looking for a clean, respectful flatmate who values hygiene, pays rent punctually, and enjoys friendly weekend conversations without disturbing work hours.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Right Sidebar -->
+                <aside class="sidebar-sticky">
+                    <div class="action-card">
+                        <h3>Interested in connecting?</h3>
+                        <p>Send a direct roommate connection request to share contact details and plan a meet-up.</p>
+
+                        <button type="button" class="primary-action-btn" id="openConnectModalBtn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Connect with Roommate
+                        </button>
+
+                        <button type="button" class="secondary-action-btn" id="favoriteRoommateBtn">
+                            <i class="fa-regular fa-bookmark"></i>
+                            Save to Favorites
+                        </button>
+                    </div>
+
+                    <div class="action-card">
+                        <h3><i class="fa-solid fa-shield-halved" style="color:#10B981; margin-right:6px;"></i> CoLive Safety Guarantee</h3>
+                        <p style="margin-bottom:0; font-size:13px;">
+                            All roommate profiles undergo automated identity and phone number verification. Never share OTPs or send advance payments without viewing the room in person.
+                        </p>
+                    </div>
+                </aside>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Connection Modal -->
+    <div class="custom-modal" id="connectModal">
+        <div class="modal-box">
+            <button type="button" class="modal-close-btn" id="closeConnectModalBtn">&times;</button>
+            <h2>Connect with <span id="modalTargetName">Roommate</span></h2>
+            <p>Introduce yourself and let them know why you would make great co-living roommates.</p>
+
+            <form id="connectForm">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="connSenderName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Email or Phone</label>
+                    <input type="text" id="connSenderContact" placeholder="e.g. rahul@example.com or 9876543210" required>
+                </div>
+                <div class="form-group">
+                    <label>Personal Message</label>
+                    <textarea id="connMessage" rows="4" placeholder="Hi! I saw your profile and loved your lifestyle preferences. Would love to connect and discuss finding a place together!" required></textarea>
+                </div>
+                <button type="submit" class="primary-action-btn" style="margin-bottom:0;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">
+                <p>© 2026 CoLiving Space Platform. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/roommate-details.js"></script>
+</body>
+
+</html>
