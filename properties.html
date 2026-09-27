@@ -103,21 +103,24 @@
 
                     <h2>Filters</h2>
 
+                    <!-- Results count -->
+                    <p id="resultsCount" style="font-size:13px;color:#888;margin-bottom:12px;"></p>
+
                     <div class="filter-group">
 
-                        <label>Location</label>
+                        <label for="filterLocation">Location</label>
 
-                        <select>
+                        <select id="filterLocation">
 
-                            <option>All Cities</option>
+                            <option value="">All Cities</option>
 
-                            <option>Hyderabad</option>
+                            <option value="Hyderabad">Hyderabad</option>
 
-                            <option>Bengaluru</option>
+                            <option value="Bengaluru">Bengaluru</option>
 
-                            <option>Chennai</option>
+                            <option value="Chennai">Chennai</option>
 
-                            <option>Pune</option>
+                            <option value="Pune">Pune</option>
 
                         </select>
 
@@ -125,17 +128,17 @@
 
                     <div class="filter-group">
 
-                        <label>Budget</label>
+                        <label for="filterBudget">Budget</label>
 
-                        <select>
+                        <select id="filterBudget">
 
-                            <option>Any Budget</option>
+                            <option value="">Any Budget</option>
 
-                            <option>₹5,000 - ₹8,000</option>
+                            <option value="under-8000">Under ₹8,000</option>
 
-                            <option>₹8,000 - ₹12,000</option>
+                            <option value="8000-12000">₹8,000 – ₹12,000</option>
 
-                            <option>₹12,000+</option>
+                            <option value="above-12000">Above ₹12,000</option>
 
                         </select>
 
@@ -143,23 +146,30 @@
 
                     <div class="filter-group">
 
-                        <label>Room Type</label>
+                        <label for="filterRoomType">Room Type</label>
 
-                        <select>
+                        <select id="filterRoomType">
 
-                            <option>All</option>
+                            <option value="">All Types</option>
 
-                            <option>Shared Room</option>
+                            <option value="Shared Room">Shared Room</option>
 
-                            <option>Private Room</option>
+                            <option value="Private Room">Private Room</option>
 
                         </select>
 
                     </div>
 
-                    <button class="apply-btn">
+                    <button id="applyFiltersBtn" class="apply-btn">
 
                         Apply Filters
+
+                    </button>
+
+                    <button id="resetFiltersBtn" class="apply-btn"
+                        style="margin-top:8px;background:#f1f1f1;color:#333;border:1px solid #ddd;">
+
+                        Reset
 
                     </button>
 
@@ -167,106 +177,11 @@
 
                 <!-- PROPERTY LIST -->
 
-                <div class="property-grid">
+                <div id="propertyGrid" class="property-grid">
 
-                    <!-- Property Card 1 -->
+                    <!-- Cards injected by properties.js -->
 
-                    <div class="property-card">
-
-                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800"
-                            alt="Property">
-
-                        <div class="property-info">
-
-                            <h3>Sunrise Co-Living</h3>
-
-                            <p><i class="fa-solid fa-location-dot"></i> Hyderabad</p>
-
-                            <p><i class="fa-solid fa-bed"></i> Shared Room</p>
-
-                            <p class="price">₹7,500 / Month</p>
-
-                            <div class="property-footer">
-
-                                <span><i class="fa-solid fa-star"></i> 4.8</span>
-
-                                <a href="property-details.html" class="view-btn">
-
-                                    View Details
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Property Card 2 -->
-
-                    <div class="property-card">
-
-                        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=800"
-                            alt="Property">
-
-                        <div class="property-info">
-
-                            <h3>Green Nest Living</h3>
-
-                            <p><i class="fa-solid fa-location-dot"></i> Bengaluru</p>
-
-                            <p><i class="fa-solid fa-bed"></i> Private Room</p>
-
-                            <p class="price">₹10,500 / Month</p>
-
-                            <div class="property-footer">
-
-                                <span><i class="fa-solid fa-star"></i> 4.9</span>
-
-                                <a href="property-details.html" class="view-btn">
-
-                                    View Details
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Property Card 3 -->
-
-                    <div class="property-card">
-
-                        <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?w=800"
-                            alt="Property">
-
-                        <div class="property-info">
-
-                            <h3>Urban Stay House</h3>
-
-                            <p><i class="fa-solid fa-location-dot"></i> Chennai</p>
-
-                            <p><i class="fa-solid fa-bed"></i> Shared Room</p>
-
-                            <p class="price">₹8,500 / Month</p>
-
-                            <div class="property-footer">
-
-                                <span><i class="fa-solid fa-star"></i> 4.7</span>
-
-                                <a href="property-details.html" class="view-btn">
-
-                                    View Details
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <p style="text-align:center;color:#888;padding:40px;">Loading properties…</p>
 
                 </div>
 
@@ -293,7 +208,7 @@
     </footer>
 
     <script src="js/data.js"></script>
-<script src="js/properties.js"></script>
+    <script src="js/properties.js"></script>
 
 </body>
 

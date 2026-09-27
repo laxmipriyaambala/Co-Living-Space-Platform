@@ -592,6 +592,23 @@
             return favs.some(f => f.id === id && f.type === type);
         },
 
+        // Update an existing user record (by id) and refresh currentUser if it's the same person
+        updateUser: function (updatedUser) {
+            const users = this.getUsers();
+            const idx = users.findIndex(function (u) { return u.id === updatedUser.id; });
+            if (idx >= 0) {
+                users[idx] = Object.assign({}, users[idx], updatedUser);
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            }
+            // Also refresh the current-user session so the navbar shows new name
+            const current = this.getCurrentUser();
+            if (current && current.id === updatedUser.id) {
+                const merged = Object.assign({}, current, updatedUser);
+                localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(merged));
+            }
+            return updatedUser;
+        },
+
         // Update Navbar dynamically across all public pages
         updateNavbarAuth: function () {
             const user = this.getCurrentUser();

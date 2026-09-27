@@ -1,158 +1,276 @@
 /* ==========================================
    PROPERTIES PAGE  —  properties.js
    Co-Living Space Platform  |  Frontend Only
+   Targets:
+     #filterLocation   — city select
+     #filterBudget     — budget select
+     #filterRoomType   — room type select
+     #applyFiltersBtn  — apply button
+     #resetFiltersBtn  — reset button
+     #propertyGrid     — cards container
+     #resultsCount     — count label
+   Data schema (from CoLiveDB / data.js):
+     prop.title, prop.city, prop.type,
+     prop.price (number), prop.image,
+     prop.rating, prop.id
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* auth navbar */
+    /* --------------------------------------------------
+       AUTH NAVBAR
+    -------------------------------------------------- */
     if (window.CoLiveDB && typeof CoLiveDB.updateNavbarAuth === "function") {
         CoLiveDB.updateNavbarAuth();
     }
 
-    /* ---- filter elements ---- */
-    var locationFilter = document.querySelector(".filter-group:nth-child(1) select");
-    var budgetFilter   = document.querySelector(".filter-group:nth-child(2) select");
-    var roomTypeFilter = document.querySelector(".filter-group:nth-child(3) select");
-    var applyButton    = document.querySelector(".apply-btn");
-    var propertiesGrid = document.querySelector(".properties-grid, .property-listing, #propertiesContainer, main .grid");
 
-    /* ---- read URL params ---- */
-    var params       = new URLSearchParams(window.location.search);
-    var urlLocation  = params.get("location")  || "";
-    var urlBudget    = params.get("budget")    || "";
-    var urlRoomType  = params.get("roomType")  || "";
+    /* --------------------------------------------------
+       DOM REFERENCES  (match exact IDs in properties.html)
+    -------------------------------------------------- */
+    var filterLocation  = document.getElementById("filterLocation");
+    var filterBudget    = document.getElementById("filterBudget");
+    var filterRoomType  = document.getElementById("filterRoomType");
+    var applyBtn        = document.getElementById("applyFiltersBtn");
+    var resetBtn        = document.getElementById("resetFiltersBtn");
+    var propertyGrid    = document.getElementById("propertyGrid");
+    var resultsCount    = document.getElementById("resultsCount");
 
-    /* pre-fill filters from URL */
-    if (locationFilter && urlLocation) {
-        Array.from(locationFilter.options).forEach(function (o) {
-            if (o.value.toLowerCase() === urlLocation.toLowerCase() ||
-                o.text.toLowerCase().includes(urlLocation.toLowerCase())) {
-                o.selected = true;
+
+    /* --------------------------------------------------
+       READ URL PARAMS  (?location=Hyderabad&budget=under-8000&roomType=Shared+Room)
+    -------------------------------------------------- */
+    var urlParams   = new URLSearchParams(window.location.search);
+    var paramLoc    = (urlParams.get("location")  || "").trim();
+    var paramBudget = (urlParams.get("budget")    || "").trim();
+    var paramType   = (urlParams.get("roomType")  || "").trim();
+
+    /* Pre-fill dropdowns from URL */
+    if (filterLocation && paramLoc) {
+        /* Try exact match first, then partial */
+        var matched = false;
+        Array.from(filterLocation.options).forEach(function (opt) {
+            if (opt.value.toLowerCase() === paramLoc.toLowerCase()) {
+                opt.selected = true;
+                matched = true;
+            }
+        });
+        /* partial match fallback */
+        if (!matched) {
+            Array.from(filterLocation.options).forEach(function (opt) {
+                if (
+                    opt.value &&
+                    paramLoc.toLowerCase().includes(opt.value.toLowerCase())
+                ) {
+                    opt.selected = true;
+                }
+            });
+        }
+    }
+
+    if (filterBudget && paramBudget) {
+        Array.from(filterBudget.options).forEach(function (opt) {
+            if (opt.value === paramBudget) opt.selected = true;
+        });
+    }
+
+    if (filterRoomType && paramType) {
+        Array.from(filterRoomType.options).forEach(function (opt) {
+            if (opt.value.toLowerCase() === paramType.toLowerCase()) {
+                opt.selected = true;
             }
         });
     }
-    if (budgetFilter && urlBudget) {
-        Array.from(budgetFilter.options).forEach(function (o) {
-            if (o.value === urlBudget) o.selected = true;
-        });
-    }
-    if (roomTypeFilter && urlRoomType) {
-        Array.from(roomTypeFilter.options).forEach(function (o) {
-            if (o.value.toLowerCase() === urlRoomType.toLowerCase() ||
-                o.text.toLowerCase().includes(urlRoomType.toLowerCase())) {
-                o.selected = true;
-            }
-        });
-    }
 
 
-    /* ---- render properties ---- */
-    function renderProperties(list) {
-        if (!propertiesGrid) return;
+    /* --------------------------------------------------
+       RENDER CARDS
+    -------------------------------------------------- */
+    function renderCards(list) {
+        if (!propertyGrid) return;
 
-        propertiesGrid.innerHTML = "";
+        propertyGrid.innerHTML = "";
+
+        if (resultsCount) {
+            resultsCount.textContent = list.length + " propert" +
+                (list.length === 1 ? "y" : "ies") + " found";
+        }
 
         if (list.length === 0) {
-            propertiesGrid.innerHTML =
-                '<p style="text-align:center;padding:40px;color:#888;">No properties found matching your criteria.</p>';
+            propertyGrid.innerHTML =
+                '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#888;">' +
+                '<i class="fa-solid fa-house-circle-exclamation" style="font-size:48px;margin-bottom:16px;display:block;"></i>' +
+                '<p style="font-size:16px;">No properties match your filters.</p>' +
+                '<p style="font-size:13px;margin-top:8px;">Try adjusting the Location, Budget or Room Type.</p>' +
+                '</div>';
             return;
         }
 
         list.forEach(function (prop) {
-            var budgetNum = parseInt(prop.price, 10) || 0;
             var card = document.createElement("div");
             card.className = "property-card";
-            card.setAttribute("data-location", (prop.location || "").toLowerCase());
-            card.setAttribute("data-price",    budgetNum);
-            card.setAttribute("data-type",     (prop.type || prop.roomType || "").toLowerCase());
-            card.setAttribute("data-id",       prop.id || "");
+
+            /* Rating stars */
+            var stars = "";
+            var r = Math.round(prop.rating || 0);
+            for (var s = 1; s <= 5; s++) {
+                stars += s <= r
+                    ? '<i class="fa-solid fa-star" style="color:#f5a623;"></i>'
+                    : '<i class="fa-regular fa-star" style="color:#ddd;"></i>';
+            }
 
             card.innerHTML =
-                '<div class="property-img">' +
-                    '<img src="' + (prop.image || "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600") + '" alt="' + (prop.name || "Property") + '" loading="lazy">' +
-                    '<span class="property-badge ' + (prop.status === "available" ? "available" : "occupied") + '">' +
-                        (prop.status === "available" ? "Available" : "Occupied") +
-                    '</span>' +
-                '</div>' +
+                '<img src="' + (prop.image || "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600") +
+                '" alt="' + (prop.title || "Property") + '" loading="lazy" ' +
+                'onerror="this.src=\'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600\'">' +
+
                 '<div class="property-info">' +
-                    '<h3>' + (prop.name || "Property") + '</h3>' +
-                    '<p class="location"><i class="fa-solid fa-location-dot"></i> ' + (prop.location || "") + '</p>' +
-                    '<p class="property-type"><i class="fa-solid fa-bed"></i> ' + (prop.type || prop.roomType || "Room") + '</p>' +
-                    '<div class="property-amenities">' +
-                        (prop.amenities ? prop.amenities.slice(0, 3).map(function (a) {
-                            return '<span class="amenity-tag">' + a + '</span>';
-                        }).join("") : "") +
-                    '</div>' +
+
+                    '<h3>' + (prop.title || "Property") + '</h3>' +
+
+                    '<p>' +
+                        '<i class="fa-solid fa-location-dot"></i> ' +
+                        (prop.location || prop.city || "") +
+                    '</p>' +
+
+                    '<p>' +
+                        '<i class="fa-solid fa-bed"></i> ' +
+                        (prop.type || prop.roomType || "Room") +
+                    '</p>' +
+
+                    '<p class="price">₹' +
+                        Number(prop.price).toLocaleString("en-IN") +
+                        ' / Month' +
+                    '</p>' +
+
                     '<div class="property-footer">' +
-                        '<span class="price">₹' + (prop.price || "N/A") + '<small>/month</small></span>' +
-                        '<a href="property-details.html?id=' + (prop.id || "") + '" class="btn-view">View Details</a>' +
+
+                        '<span>' + stars + ' ' + (prop.rating || "") + '</span>' +
+
+                        '<a href="property-details.html?id=' + prop.id + '" class="view-btn">' +
+                            'View Details' +
+                        '</a>' +
+
                     '</div>' +
+
                 '</div>';
 
-            propertiesGrid.appendChild(card);
+            propertyGrid.appendChild(card);
         });
     }
 
 
-    /* ---- filter logic ---- */
-    function applyFilters() {
-        if (!window.CoLiveDB) return;
-
-        var loc  = locationFilter  ? locationFilter.value.toLowerCase().trim()  : "";
-        var bud  = budgetFilter    ? budgetFilter.value                          : "";
-        var type = roomTypeFilter  ? roomTypeFilter.value.toLowerCase().trim()  : "";
+    /* --------------------------------------------------
+       FILTER LOGIC
+    -------------------------------------------------- */
+    function getFilteredList() {
+        if (!window.CoLiveDB) return [];
 
         var all = CoLiveDB.getProperties();
 
-        var filtered = all.filter(function (prop) {
-            var matchLoc  = !loc  || (prop.location || "").toLowerCase().includes(loc);
-            var matchType = !type || (prop.type || prop.roomType || "").toLowerCase().includes(type);
+        /* Read current dropdown values */
+        var selLoc  = filterLocation  ? filterLocation.value.trim()  : "";
+        var selBud  = filterBudget    ? filterBudget.value.trim()    : "";
+        var selType = filterRoomType  ? filterRoomType.value.trim()  : "";
 
+        return all.filter(function (prop) {
+
+            /* --- Location match (check city AND location string) --- */
+            var matchLoc = true;
+            if (selLoc) {
+                var city = (prop.city     || "").toLowerCase();
+                var loc  = (prop.location || "").toLowerCase();
+                var sel  = selLoc.toLowerCase();
+                matchLoc = city.includes(sel) || loc.includes(sel);
+            }
+
+            /* --- Budget match --- */
             var matchBud = true;
-            if (bud) {
-                var price = parseInt(prop.price, 10) || 0;
-                if      (bud === "under-5000")  matchBud = price < 5000;
-                else if (bud === "5000-10000")  matchBud = price >= 5000  && price <= 10000;
-                else if (bud === "10000-15000") matchBud = price >= 10000 && price <= 15000;
-                else if (bud === "15000-20000") matchBud = price >= 15000 && price <= 20000;
-                else if (bud === "above-20000") matchBud = price > 20000;
-                else if (bud === "under-10000") matchBud = price < 10000;
-                else if (bud === "under-15000") matchBud = price < 15000;
-                else if (bud === "under-20000") matchBud = price < 20000;
+            if (selBud) {
+                var price = Number(prop.price) || 0;
+                if      (selBud === "under-8000")   matchBud = price < 8000;
+                else if (selBud === "8000-12000")   matchBud = price >= 8000  && price <= 12000;
+                else if (selBud === "above-12000")  matchBud = price > 12000;
+            }
+
+            /* --- Room Type match --- */
+            var matchType = true;
+            if (selType) {
+                var propType = (prop.type || prop.roomType || "").toLowerCase();
+                matchType = propType === selType.toLowerCase();
             }
 
             return matchLoc && matchBud && matchType;
         });
-
-        renderProperties(filtered);
     }
 
 
-    /* ---- initial render ---- */
+    /* --------------------------------------------------
+       APPLY BUTTON
+    -------------------------------------------------- */
+    if (applyBtn) {
+        applyBtn.addEventListener("click", function () {
+            renderCards(getFilteredList());
+        });
+    }
+
+
+    /* --------------------------------------------------
+       RESET BUTTON
+    -------------------------------------------------- */
+    if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+            if (filterLocation)  filterLocation.value  = "";
+            if (filterBudget)    filterBudget.value    = "";
+            if (filterRoomType)  filterRoomType.value  = "";
+            /* Clear URL params */
+            history.replaceState(null, "", window.location.pathname);
+            renderCards(window.CoLiveDB ? CoLiveDB.getProperties() : []);
+        });
+    }
+
+    /* --------------------------------------------------
+       LIVE FILTER on dropdown change (instant feedback)
+    -------------------------------------------------- */
+    [filterLocation, filterBudget, filterRoomType].forEach(function (sel) {
+        if (sel) {
+            sel.addEventListener("change", function () {
+                renderCards(getFilteredList());
+            });
+        }
+    });
+
+
+    /* --------------------------------------------------
+       INITIAL RENDER
+    -------------------------------------------------- */
     if (window.CoLiveDB) {
-        renderProperties(CoLiveDB.getProperties());
-        /* apply URL filters after initial render */
-        if (urlLocation || urlBudget || urlRoomType) {
-            applyFilters();
+        /* If URL has params, apply filters immediately; otherwise show all */
+        if (paramLoc || paramBudget || paramType) {
+            renderCards(getFilteredList());
+        } else {
+            renderCards(CoLiveDB.getProperties());
+        }
+    } else {
+        if (propertyGrid) {
+            propertyGrid.innerHTML =
+                '<p style="text-align:center;padding:40px;color:#c00;">' +
+                'Error: data.js failed to load. Please refresh the page.' +
+                '</p>';
         }
     }
 
 
-    /* ---- apply button ---- */
-    if (applyButton) {
-        applyButton.addEventListener("click", applyFilters);
-    }
-
-
-    /* ---- mobile nav toggle ---- */
+    /* --------------------------------------------------
+       MOBILE NAV TOGGLE
+    -------------------------------------------------- */
     var menuToggle = document.getElementById("menuToggle");
-    var navLinks   = document.querySelector(".nav-links");
+    var navLinks   = document.querySelector(".nav-links, .nav-menu");
     if (menuToggle && navLinks) {
         menuToggle.addEventListener("click", function () {
             navLinks.classList.toggle("show");
         });
     }
 
-    console.log("Properties page loaded.");
+    console.log("Properties page loaded. CoLiveDB available:", !!window.CoLiveDB);
 });
